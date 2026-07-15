@@ -192,5 +192,65 @@
 
   <script src="/assets/layout.js" defer></script>
   <script src="/assets/flora.js" defer></script>
+  <script>
+(function () {
+  var sent = 0;
+  var start = Date.now();
+
+  function ev(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+  }
+
+  // flora_open: fires once, when at least half the chat card is on screen.
+  // Not on page load. This counts people who actually saw Flora, not people
+  // who bounced off the hero.
+  var chat = document.querySelector('.flora-chat');
+  if (chat && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          ev('flora_open');
+          io.disconnect();
+          break;
+        }
+      }
+    }, { threshold: 0.5 });
+    io.observe(chat);
+  } else {
+    ev('flora_open');
+  }
+
+  // flora_message_sent: watches the stream for new .msg-user bubbles. More
+  // reliable than hooking the button. Catches Enter as well as clicks, and
+  // only counts messages flora.js actually accepted, so empty sends never
+  // register. Cannot break the chat, because it does not touch it.
+  var stream = document.getElementById('floraStream');
+  if (stream && 'MutationObserver' in window) {
+    new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var added = mutations[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType === 1 && n.classList && n.classList.contains('msg-user')) {
+            sent += 1;
+            ev('flora_message_sent', { message_index: sent });
+          }
+        }
+      }
+    }).observe(stream, { childList: true });
+  }
+
+  // flora_session_length: pagehide rather than beforeunload, which is
+  // unreliable on mobile Safari. Only fires if someone actually talked, so
+  // bounces do not drag the average down.
+  window.addEventListener('pagehide', function () {
+    if (!sent) return;
+    ev('flora_session_length', {
+      messages_sent: sent,
+      seconds: Math.round((Date.now() - start) / 1000)
+    });
+  });
+})();
+</script>
 </body>
 </html>
