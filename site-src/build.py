@@ -14,6 +14,7 @@ def reg(s):
         a,b=p.split('='); ids[b]=a+'.svg'
 reg('milk=fc521f9c7f596964d44c17d8f2e565f2 bowl-jollof=3fdb260b3ccd049d8bd998cf424533c9 bowl-butter=52c32497e2117dbd48f956ba90f77832 bowl-tacos=7a9f993dba3134a21598053bafaebfd0 bowl-mapo=dcf467d42e11e25adcf7912993442483 yacht=83f638b92c7ce477a530a8783680831a ollie=aa549154028c362f2b5f9fa862783d51 hing=ed8a5dc07c595421b8c31321bc03c677 oil=0874bc1998255b4994058904b8a0bae8 spring=63bf04b516d1f43a87d3cb4fa0674851 onion=f11828b0ac91a73d2502a2d245500646 garlic=559b5f8a7f5a8ffc7ac04f7fc89531d5 chicken=10c28964eb070b49efdb019cd423eed6 beef=f9f5416b058dfdc5ac83810b5f5a2509 lamb=0e57512d628e70df54d3aa6ee86383d9 fish=487a1652c58cbc2a1e1c3a909e59bf6e prawns=11e6782e985df0eedaa926380cb0ff34 tofu=f2633d4dfa6955cc930d98c2e6d1b58f chickpeas=81d0aa65af7c9f344c454773365d6996 lentils=013ad51186c7bb06d9b55f3f2286f71e rice=ca391592830fde9ccb4d516fc635c579 noodles=658c0bfe7ecf8021d741cab1882bee2f quinoa=95c6fa5b662cbe4a74dd08f601dc1d76 potato=af6e75b233e0fe2bebc7a4d561cdcdb1 roti=b57a972b4a1fdf2e80cd3a4fd28833be carrot=f5a72cec99ef17e1e4b8929b3645d216 greens=8520b66da736d77103212e0f64c2ef74 cucumber=eca2e7898f0392329d2479a6fe2b1ac5 broccoli=4de381394375ab9792587380f98fc1a9 greenbeans=53d74a62aa04065ea0beb2b397e7e51f courgette=4a3a7c2b6b9159769da2a44bc3c2cf4e')
 ids['c0f1c0f1c0f1c0f1c0f1c0f1c0f1c0f1']='cornflour.svg'
+reg('buckwheat=b0b00000000000000000000000000001 oats=b0b00000000000000000000000000002 congee=b0b00000000000000000000000000003 mackerel=b0b00000000000000000000000000004 sardines=b0b00000000000000000000000000005 toast=b0b00000000000000000000000000006 blueberries=b0b00000000000000000000000000007 strawberries=b0b00000000000000000000000000008 raspberries=b0b00000000000000000000000000009 kiwi=b0b0000000000000000000000000000a orange=b0b0000000000000000000000000000b pineapple=b0b0000000000000000000000000000c walnuts=b0b0000000000000000000000000000d seeds=b0b0000000000000000000000000000e chia=b0b0000000000000000000000000000f')
 reg('pork=44b0a7e226972b11039e3d0b9ad80af9 turkey=31a3db17a55edc61839afbabaf927a9e duck=9e3064e3ed8d91d66842911b9323dbc0 salmon=79948758950fc0895aaa095bc2b64740 paneer=a671ee1117fac6b5d96810ae46566887 edamame=34b46a1131c44ac7c446c1d6379740e3 sweetpotato=26aff321a7276c10d92f7820d8b9a83f plantain=cb4d3198c7161ba80b822a47cb334a21 polenta=87ce9d2aaf59d3f0a9e360307974ae74 millet=1f61102e87d322235bd2f8bbde8c51e0 yam=96c8caa1355f5a26caf750b5ace2ea89 pasta=54d44f13d9de4527ca0e12d4c1518f7c aubergine=298d011360af3dfb2655bba9a7cdc915 okra=adf435eb8c251b2fe72bc3abd7a1a09b kale=cc3b410f5bcb76daea53df8d7b0da279 cabbage=2750737748b0488eca1e1d9cefa7a285 parsnip=af83fa64bec5f8a9f6f37ad4d1e2a0d4 beansprouts=adce84b4889eeea27ec264dbffb6b300')
 # the kitchen page names the rest itself: read "name": "/_blob/id" pairs from it
 _k=open(SRC+'/tpl/Recipe.dc.html').read()
@@ -93,7 +94,7 @@ def shell(p,drawn=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(p.title)}</title>
 {'<meta name="robots" content="noindex">' if TEST or p.extra=='noindex' else f'<link rel="canonical" href="{canon}">'}
-{'<meta name="claude:search" content="Private test copy of the new Biomy website: low-FODMAP recipes, a fridge dinner mixer, a food look-up and an Ask Flora chat box. Pink, white and dark green with drawn bowls of food.">' if TEST and not p.path else ''}<meta name="description" content="{e(p.desc)}">
+{'<meta name="claude:search" content="Private test copy of the new Biomy website: low-FODMAP recipes, a fridge meal mixer, a food look-up and an Ask Flora chat box. Pink, white and dark green with drawn bowls of food.">' if TEST and not p.path else ''}<meta name="description" content="{e(p.desc)}">
 <meta property="og:title" content="{e(p.title)}"><meta property="og:description" content="{e(p.desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:image" content="https://biomy.health/assets/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="{r}favicon.svg"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="{r}assets/fonts/dm-sans.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{r}assets/fonts/anybody.woff2" crossorigin>
@@ -134,7 +135,7 @@ def callout(t,after,size):
 
 # ---- Home
 t,j=split('Main')
-t=callout(t,"Swipe a row or use the arrows. Or shuffle, and I'll mix you a dinner.",'clamp(27px, 4.4vw, 54px)')
+t=callout(t,"Swipe a row or use the arrows. Or shuffle, and I'll mix you a meal.",'clamp(27px, 4.4vw, 54px)')
 a=t.index('<label for="dish"'); d0=t.rindex('<div',0,a); d1=t.index('</div>',a)+6
 box=t[d0:d1]; box=box.replace('<div','<form id="home-dish"',1)[:-6]+'</form>'
 box=re.sub(r'<a href="Dish.dc.html" (style="[^"]*)">Ask Flora</a>',r'<button type="submit" \1; border: 0; font-family: inherit; cursor: pointer">Ask Flora</button>',box); box=box.replace('type="text"','type="text" maxlength="80" autocomplete="off"')
@@ -176,14 +177,15 @@ _o='<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">\
 t=one(t,_o,_o.replace('<div style','<div class="shelf" role="group" aria-label="{{ g.label }}" style'))
 t=one(t,'<button type="button" aria-pressed="{{ vegan }}"','<button class="vegan" type="button" aria-pressed="{{ vegan }}"')
 t=one(t,'<section aria-label="Your fridge"','<section class="fridge" aria-label="Your fridge"')
-t=callout(t,f"{COUNT['spice']} seasonings, {COUNT['protein']} proteins, {COUNT['grain']} carbs, {COUNT['side']} sides. Tap everything you've got and I'll make a dinner from it.",'clamp(27px, 4vw, 48px)')
+t=callout(t,f"{COUNT['spice']} seasonings, {COUNT['protein']} proteins, {COUNT['grain']} carbs, {COUNT['side']} sides. Tap everything you've got and I'll make a meal from it.",'clamp(27px, 4vw, 48px)')
+t=one(t,f'More than {IDEAS} meal ideas','{{ ideasL }}'); _a=t.index(f"{COUNT['spice']} seasonings, "); t=t[:_a]+'{{ subL }}'+t[t.index('</p>',_a):]
 j+='''
 class Page extends Component {
   constructor() { super(); const h = location.hash.slice(1).split('-'); if (h.length === 4 && KEYS.every((k, i) => DATA[k].some((x) => x.id === h[i]))) this.state.at = Object.fromEntries(KEYS.map((k, i) => [k, h[i]])); }
   goCook(on) { super.goCook(on); document.body.classList.toggle('cooking', on); track(on ? 'cook_start' : 'cook_finish', { recipe: 'fridge-mix' }); }
 }
 mountPage(new Page());'''
-pages.append(Page('fridge/',"What's in my fridge? | Biomy",f'More than {IDEAS} low-FODMAP meal ideas. Tap what you have and get a dinner for two, with amounts and steps.',t,j,nav='fridge/',prompt="Got something that's not on the list?"))
+pages.append(Page('fridge/',"What's in my fridge? | Biomy",f'More than {IDEAS} low-FODMAP meal ideas. Tap what you have and get a meal for two, with amounts and steps.',t,j,nav='fridge/',prompt="Got something that's not on the list?"))
 
 # ---- Kitchen: recipes, one page per recipe, and the taste question
 kt,kj=split('Recipe'); kt=cookbar(kt)
@@ -237,7 +239,7 @@ def items():
     return out
 IT=items(); ART={'tempeh':'tofu','potatoes':'potato','tortillas':'roti','carrots':'carrot','spinach':'greens','bokchoy':'greens','greenpepper':'pepper','tomatoes':'tomato','parsnips':'parsnip'}
 HERBS=json.loads(re.search(r'const HERBS = (\[.*?\]);',j)[1])
-free=[x for x in IT if not x[2]]; port=[x for x in IT if x[2]]; assert len(free)+len(HERBS)+len(port)==len(IT)+len(HERBS) and len(IT)==41,(len(free),len(port))
+free=[x for x in IT if not x[2]]; port=[x for x in IT if x[2]]; assert len(free)+len(HERBS)+len(port)==len(IT)+len(HERBS) and len(IT)==43,(len(free),len(port))
 GRID='margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, {}px), 1fr)); gap: 12px'
 pic=lambda i,s=54:f'<img src="art:{ART.get(i,i)}.svg" alt="" width="{s}" height="{s}">'
 flav=f'<div style="{GRID.format(330)}">'+''.join(f'<div style="background: #F1F4F2; border-radius: 22px; padding: 16px 20px; display: flex; align-items: center; gap: 16px"><img src="art:{({"curryleaf":"spring","paprika":"spice","h-coriander":"methi"}).get(v[2],v[2])}.svg" alt="" width="64" height="64"><span><b style="display: block; font-size: 21px; line-height: 1.2">{v[0]}</b>{v[1]}</span></div>' for v in K['TASTE'].values())+'</div><a href="{{url:flora/}}" style="display: inline-block; margin-top: 24px; background: #0C4A35; color: #fff; text-decoration: none; font-weight: 700; border-radius: 16px; padding: 15px 24px">Try one on a dish</a>'

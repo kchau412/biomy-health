@@ -69,9 +69,9 @@ body.cooking .top,body.cooking .foot,body.cooking .bar,body.cooking .pillrow{dis
 .chips{display:contents}
 @media (max-width:640px){
   .fridge>div{padding-top:24px!important}
-  .fridge>div>div:first-child{gap:0!important}
-  .fridge>div>div:first-child>div:first-child{align-items:flex-start!important;gap:14px!important;flex-basis:100%!important}
-  .fridge>div>div:first-child svg{width:48px!important;height:48px!important}
+  .fridge .modes+div{gap:0!important}
+  .fridge .modes+div>div:first-child{align-items:flex-start!important;gap:14px!important;flex-basis:100%!important}
+  .fridge .modes+div svg{width:48px!important;height:48px!important}
   .vegan{margin:0 0 -56px auto;position:relative;z-index:1;height:44px!important}
   .shelf{display:block!important}
   .shelf>span{display:block;width:auto!important;margin-bottom:6px}

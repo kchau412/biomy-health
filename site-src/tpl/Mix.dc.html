@@ -42,8 +42,9 @@ input::placeholder{color:#55655D;opacity:1}
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">What's in my fridge?</h1>
 <section aria-label="Your fridge" style="background: #D7EBFA">
 <div style="max-width: 1160px; margin: 0 auto; padding: 34px 28px 32px">
+<div class="modes" role="group" aria-label="Which meal" style="display: inline-flex; gap: 4px; margin-bottom: 22px; padding: 4px; border: 1.5px solid #0C4A35; border-radius: 18px"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.tap }}" aria-pressed="{{ m.on }}" style="height: 44px; padding: 0 clamp(10px, 3.6vw, 22px); border: 0; border-radius: 13px; background: {{ m.bg }}; color: {{ m.ink }}; font: 700 17px 'DM Sans', sans-serif; white-space: nowrap; cursor: pointer">{{ m.w }}</button></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px">
-<div style="display: flex; align-items: center; gap: 18px; flex: 1 1 480px; min-width: 0"><svg aria-hidden="true" viewBox="-48 -48 96 96" style="width: 76px; height: 76px; flex: none; display: block"><g stroke="#1A1512" stroke-width="6" stroke-linejoin="round"><path fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(60)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(120)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(180)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(240)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(300)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><circle r="9" fill="#fff"></circle></g></svg><div><h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -0.02em">What's in your fridge?</h2><p style="margin: 4px 0 0">Tap everything you've got. I'll make a dinner from it.</p></div></div>
+<div style="display: flex; align-items: center; gap: 18px; flex: 1 1 480px; min-width: 0"><svg aria-hidden="true" viewBox="-48 -48 96 96" style="width: 76px; height: 76px; flex: none; display: block"><g stroke="#1A1512" stroke-width="6" stroke-linejoin="round"><path fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(60)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(120)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(180)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(240)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(300)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><circle r="9" fill="#fff"></circle></g></svg><div><h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -0.02em">What's in your fridge?</h2><p style="margin: 4px 0 0">Tap everything you've got. I'll make a meal from it.</p></div></div>
 <button type="button" aria-pressed="{{ vegan }}" onClick="{{ veganTap }}" style="border: 1.5px solid #0C4A35; border-radius: 99px; height: 48px; padding: 0 22px; background: {{ vBg }}; color: {{ vInk }}; font: 700 17px 'DM Sans', sans-serif; cursor: pointer">Vegan</button>
 </div>
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px">
@@ -59,7 +60,7 @@ input::placeholder{color:#55655D;opacity:1}
 <div style="margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px"><button type="button" onClick="{{ shuffle }}" style="border: 0; border-radius: 16px; height: 56px; padding: 0 28px; background: #0C4A35; color: #fff; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">{{ mixL }}</button><span aria-live="polite" style="font-weight: 600">{{ gotL }}</span></div>
 </div>
 </section>
-<section aria-label="Your dinner">
+<section aria-label="{{ yours }}">
 <sc-for list="{{ bands }}" as="b" hint-placeholder-count="4">
 <div onPointerDown="{{ b.down }}" onPointerUp="{{ b.up }}" style="background: {{ b.bg }}; color: {{ b.ink }}; touch-action: pan-y; user-select: none; cursor: grab">
 <div style="max-width: 1160px; margin: 0 auto; padding: 12px 28px 10px">
@@ -76,7 +77,7 @@ input::placeholder{color:#55655D;opacity:1}
 </section>
 <div style="background: #0C4A35; color: #fff"><div style="max-width: 1160px; margin: 0 auto; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px">
 <div style="flex: 1 1 440px; min-width: 0"><p aria-live="polite" style="margin: 0; font-weight: 800; font-size: 25px; line-height: 1.2">{{ title }}</p>
-<div role="group" aria-label="Make it a plate, a soup or a stew" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px"><span style="font-weight: 700; font-size: 18px; margin-right: 6px">Make it a</span><span style="display: flex; gap: 8px"><sc-for list="{{ forms }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.tap }}" aria-pressed="{{ f.on }}" style="height: 48px; padding: 0 clamp(12px, 4.4vw, 20px); border: 2px solid {{ f.line }}; border-radius: 14px; background: {{ f.bg }}; color: {{ f.ink }}; font: 700 18px 'DM Sans', sans-serif; cursor: pointer">{{ f.w }}</button></sc-for></span></div></div>
+<sc-if value="{{ isMeal }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Make it a plate, a soup or a stew" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px"><span style="font-weight: 700; font-size: 18px; margin-right: 6px">Make it a</span><span style="display: flex; gap: 8px"><sc-for list="{{ forms }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.tap }}" aria-pressed="{{ f.on }}" style="height: 48px; padding: 0 clamp(12px, 4.4vw, 20px); border: 2px solid {{ f.line }}; border-radius: 14px; background: {{ f.bg }}; color: {{ f.ink }}; font: 700 18px 'DM Sans', sans-serif; cursor: pointer">{{ f.w }}</button></sc-for></span></div></sc-if></div>
 <div style="display: flex; gap: 12px"><button type="button" onClick="{{ shuffle }}" style="height: 58px; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border: 0; border-radius: 16px; background: #FFC2D1; color: #0C4A35; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">Mix again</button><a href="#cook" style="height: 58px; box-sizing: border-box; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border-radius: 16px; background: #fff; color: #0C4A35; font-weight: 700; font-size: 19px; display: grid; place-items: center; text-decoration: none">Cook this</a></div>
 </div></div>
 <section id="cook" style="max-width: 1160px; margin: 0 auto; padding: 64px 28px 72px; display: flex; flex-wrap: wrap; gap: 48px 64px">
@@ -84,6 +85,7 @@ input::placeholder{color:#55655D;opacity:1}
 <h2 style="margin: 0 0 10px; font-weight: 800; font-size: 32px; color: #0C4A35">Get this, for two</h2>
 <sc-for list="{{ buy }}" as="x" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid #DCE3DF"><img src="{{ x.src }}" alt="" style="width: 52px; height: 52px"><span style="flex: 1; font-weight: 700">{{ x.name }}<sc-if value="{{ x.hasWeigh }}" hint-placeholder-val="{{ true }}"><span style="display: block; font-weight: 500; font-size: 16px; color: #4A5A52">{{ x.weigh }}</span></sc-if></span><span style="font-weight: 800">{{ x.amount }}</span></div></sc-for>
 <p style="margin: 16px 0 0"><span style="font-weight: 800">Spices:</span> {{ spices }}. Mix it yourself: shop blends often hide garlic or onion.</p>
+<sc-if value="{{ hasDress }}" hint-placeholder-val="{{ true }}"><p style="margin: 10px 0 0"><span style="font-weight: 800">Dress it with:</span> {{ dressing }}.</p></sc-if>
 </div>
 <div style="flex: 1.2 1 440px; min-width: 0">
 <h2 style="margin: 0 0 10px; font-weight: 800; font-size: 32px; color: #0C4A35">Do this</h2>
@@ -100,24 +102,24 @@ input::placeholder{color:#55655D;opacity:1}
 <!--flora--><div style="background: #D7EBFA; border-top: 1px solid #B9D8EE"><div style="max-width: 1160px; margin: 0 auto; min-height: 52px; padding: 8px 28px; display: flex; align-items: center; font-weight: 700; font-size: 20px; line-height: 1.2">Got something that's not on the list?</div></div><div style="position: sticky; bottom: 0; height: 0; z-index: 30"><div style="position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none"><dc-import name="FloraBar" prompt="Got something that's not on the list?" hint-size="100%,70px"></dc-import></div></div><!--/flora--></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2410}}'>
-const PIC = {"stock": "/_blob/3d8dad2c3ba4572cd41eb2b665bf4b1a", "cornflour": "/_blob/c0f1c0f1c0f1c0f1c0f1c0f1c0f1c0f1", "chicken": "/_blob/10c28964eb070b49efdb019cd423eed6", "beef": "/_blob/f9f5416b058dfdc5ac83810b5f5a2509", "lamb": "/_blob/0e57512d628e70df54d3aa6ee86383d9", "fish": "/_blob/487a1652c58cbc2a1e1c3a909e59bf6e", "prawns": "/_blob/11e6782e985df0eedaa926380cb0ff34", "tofu": "/_blob/f2633d4dfa6955cc930d98c2e6d1b58f", "chickpeas": "/_blob/81d0aa65af7c9f344c454773365d6996", "lentils": "/_blob/013ad51186c7bb06d9b55f3f2286f71e", "rice": "/_blob/ca391592830fde9ccb4d516fc635c579", "noodles": "/_blob/658c0bfe7ecf8021d741cab1882bee2f", "quinoa": "/_blob/95c6fa5b662cbe4a74dd08f601dc1d76", "potatoes": "/_blob/af6e75b233e0fe2bebc7a4d561cdcdb1", "tortillas": "/_blob/b57a972b4a1fdf2e80cd3a4fd28833be", "carrots": "/_blob/f5a72cec99ef17e1e4b8929b3645d216", "spinach": "/_blob/8520b66da736d77103212e0f64c2ef74", "bokchoy": "/_blob/8520b66da736d77103212e0f64c2ef74", "cucumber": "/_blob/eca2e7898f0392329d2479a6fe2b1ac5", "broccoli": "/_blob/4de381394375ab9792587380f98fc1a9", "greenbeans": "/_blob/53d74a62aa04065ea0beb2b397e7e51f", "courgette": "/_blob/4a3a7c2b6b9159769da2a44bc3c2cf4e", "onion": "/_blob/f11828b0ac91a73d2502a2d245500646", "garlic": "/_blob/559b5f8a7f5a8ffc7ac04f7fc89531d5", "hing": "/_blob/ed8a5dc07c595421b8c31321bc03c677", "oil": "/_blob/0874bc1998255b4994058904b8a0bae8", "spring": "/_blob/63bf04b516d1f43a87d3cb4fa0674851", "milk": "/_blob/fc521f9c7f596964d44c17d8f2e565f2", "pork": "/_blob/44b0a7e226972b11039e3d0b9ad80af9", "turkey": "/_blob/31a3db17a55edc61839afbabaf927a9e", "duck": "/_blob/9e3064e3ed8d91d66842911b9323dbc0", "salmon": "/_blob/79948758950fc0895aaa095bc2b64740", "paneer": "/_blob/a671ee1117fac6b5d96810ae46566887", "edamame": "/_blob/34b46a1131c44ac7c446c1d6379740e3", "sweetpotato": "/_blob/26aff321a7276c10d92f7820d8b9a83f", "plantain": "/_blob/cb4d3198c7161ba80b822a47cb334a21", "polenta": "/_blob/87ce9d2aaf59d3f0a9e360307974ae74", "millet": "/_blob/1f61102e87d322235bd2f8bbde8c51e0", "yam": "/_blob/96c8caa1355f5a26caf750b5ace2ea89", "pasta": "/_blob/54d44f13d9de4527ca0e12d4c1518f7c", "aubergine": "/_blob/298d011360af3dfb2655bba9a7cdc915", "greenpepper": "/_blob/2af868aa514aaabe938254f45134f9ce", "okra": "/_blob/adf435eb8c251b2fe72bc3abd7a1a09b", "kale": "/_blob/cc3b410f5bcb76daea53df8d7b0da279", "cabbage": "/_blob/2750737748b0488eca1e1d9cefa7a285", "tomatoes": "/_blob/fda62540133108125636ae3dd5141e4e", "parsnips": "/_blob/af83fa64bec5f8a9f6f37ad4d1e2a0d4", "beansprouts": "/_blob/adce84b4889eeea27ec264dbffb6b300"};
+const PIC = {"buckwheat": "/_blob/b0b00000000000000000000000000001", "oats": "/_blob/b0b00000000000000000000000000002", "congee": "/_blob/b0b00000000000000000000000000003", "mackerel": "/_blob/b0b00000000000000000000000000004", "sardines": "/_blob/b0b00000000000000000000000000005", "toast": "/_blob/b0b00000000000000000000000000006", "blueberries": "/_blob/b0b00000000000000000000000000007", "strawberries": "/_blob/b0b00000000000000000000000000008", "raspberries": "/_blob/b0b00000000000000000000000000009", "kiwi": "/_blob/b0b0000000000000000000000000000a", "orange": "/_blob/b0b0000000000000000000000000000b", "pineapple": "/_blob/b0b0000000000000000000000000000c", "walnuts": "/_blob/b0b0000000000000000000000000000d", "seeds": "/_blob/b0b0000000000000000000000000000e", "chia": "/_blob/b0b0000000000000000000000000000f", "eggs": "/_blob/29770a1cf37a20e98b4234ca596e181e", "yoghurt": "/_blob/6147ff7c1cb340d6d95139232f00d26d", "feta": "/_blob/a634a48d31a0fe5d6f516f62b323490f", "peanutbutter": "/_blob/631446c1a0aa24929e6b5e6d5ddb836a", "stock": "/_blob/3d8dad2c3ba4572cd41eb2b665bf4b1a", "cornflour": "/_blob/c0f1c0f1c0f1c0f1c0f1c0f1c0f1c0f1", "chicken": "/_blob/10c28964eb070b49efdb019cd423eed6", "beef": "/_blob/f9f5416b058dfdc5ac83810b5f5a2509", "lamb": "/_blob/0e57512d628e70df54d3aa6ee86383d9", "fish": "/_blob/487a1652c58cbc2a1e1c3a909e59bf6e", "prawns": "/_blob/11e6782e985df0eedaa926380cb0ff34", "tofu": "/_blob/f2633d4dfa6955cc930d98c2e6d1b58f", "chickpeas": "/_blob/81d0aa65af7c9f344c454773365d6996", "lentils": "/_blob/013ad51186c7bb06d9b55f3f2286f71e", "rice": "/_blob/ca391592830fde9ccb4d516fc635c579", "noodles": "/_blob/658c0bfe7ecf8021d741cab1882bee2f", "quinoa": "/_blob/95c6fa5b662cbe4a74dd08f601dc1d76", "potatoes": "/_blob/af6e75b233e0fe2bebc7a4d561cdcdb1", "tortillas": "/_blob/b57a972b4a1fdf2e80cd3a4fd28833be", "carrots": "/_blob/f5a72cec99ef17e1e4b8929b3645d216", "spinach": "/_blob/8520b66da736d77103212e0f64c2ef74", "bokchoy": "/_blob/8520b66da736d77103212e0f64c2ef74", "cucumber": "/_blob/eca2e7898f0392329d2479a6fe2b1ac5", "broccoli": "/_blob/4de381394375ab9792587380f98fc1a9", "greenbeans": "/_blob/53d74a62aa04065ea0beb2b397e7e51f", "courgette": "/_blob/4a3a7c2b6b9159769da2a44bc3c2cf4e", "onion": "/_blob/f11828b0ac91a73d2502a2d245500646", "garlic": "/_blob/559b5f8a7f5a8ffc7ac04f7fc89531d5", "hing": "/_blob/ed8a5dc07c595421b8c31321bc03c677", "oil": "/_blob/0874bc1998255b4994058904b8a0bae8", "spring": "/_blob/63bf04b516d1f43a87d3cb4fa0674851", "milk": "/_blob/fc521f9c7f596964d44c17d8f2e565f2", "pork": "/_blob/44b0a7e226972b11039e3d0b9ad80af9", "turkey": "/_blob/31a3db17a55edc61839afbabaf927a9e", "duck": "/_blob/9e3064e3ed8d91d66842911b9323dbc0", "salmon": "/_blob/79948758950fc0895aaa095bc2b64740", "paneer": "/_blob/a671ee1117fac6b5d96810ae46566887", "edamame": "/_blob/34b46a1131c44ac7c446c1d6379740e3", "sweetpotato": "/_blob/26aff321a7276c10d92f7820d8b9a83f", "plantain": "/_blob/cb4d3198c7161ba80b822a47cb334a21", "polenta": "/_blob/87ce9d2aaf59d3f0a9e360307974ae74", "millet": "/_blob/1f61102e87d322235bd2f8bbde8c51e0", "yam": "/_blob/96c8caa1355f5a26caf750b5ace2ea89", "pasta": "/_blob/54d44f13d9de4527ca0e12d4c1518f7c", "aubergine": "/_blob/298d011360af3dfb2655bba9a7cdc915", "greenpepper": "/_blob/2af868aa514aaabe938254f45134f9ce", "okra": "/_blob/adf435eb8c251b2fe72bc3abd7a1a09b", "kale": "/_blob/cc3b410f5bcb76daea53df8d7b0da279", "cabbage": "/_blob/2750737748b0488eca1e1d9cefa7a285", "tomatoes": "/_blob/fda62540133108125636ae3dd5141e4e", "parsnips": "/_blob/af83fa64bec5f8a9f6f37ad4d1e2a0d4", "beansprouts": "/_blob/adce84b4889eeea27ec264dbffb6b300"};
 const DATA = {
 spice: [
- { id:'tandoori', w:'Tandoori', pre:'Tandoori', p:'2 tsp paprika, 1 tsp cumin, 1 tsp ground coriander, ½ tsp turmeric, ½ tsp ground ginger, ¼ tsp chilli powder', f:'a squeeze of lemon', go:{ protein:['paneer','salmon','chicken','prawns','tofu','chickpeas'], grain:['rice','potatoes'], side:['okra','cucumber','spinach','greenbeans'] } },
- { id:'raselhanout', w:'Ras el hanout', pre:'Ras el hanout', p:'1 tsp cumin, 1 tsp ground coriander, 1 tsp paprika, ½ tsp cinnamon, ½ tsp ground ginger, ½ tsp turmeric, a pinch of allspice', f:'a squeeze of lemon and fresh mint', go:{ protein:['duck','lamb','chicken','chickpeas','lentils'], grain:['quinoa','potatoes','rice'], side:['aubergine','carrots','courgette','spinach'] } },
+ { id:'tandoori', w:'Tandoori', pre:'Tandoori', p:'2 tsp paprika, 1 tsp cumin, 1 tsp ground coriander, ½ tsp turmeric, ½ tsp ground ginger, ¼ tsp chilli powder', f:'a squeeze of lemon', go:{ protein:['mackerel','paneer','salmon','chicken','prawns','tofu','chickpeas'], grain:['rice','potatoes'], side:['okra','cucumber','spinach','greenbeans'] } },
+ { id:'raselhanout', w:'Ras el hanout', pre:'Ras el hanout', p:'1 tsp cumin, 1 tsp ground coriander, 1 tsp paprika, ½ tsp cinnamon, ½ tsp ground ginger, ½ tsp turmeric, a pinch of allspice', f:'a squeeze of lemon and fresh mint', go:{ protein:['duck','lamb','chicken','chickpeas','lentils'], grain:['buckwheat','quinoa','potatoes','rice'], side:['aubergine','carrots','courgette','spinach'] } },
  { id:'taco', w:'Taco', pre:'Taco-spiced', p:'1 tsp cumin, 2 tsp smoked paprika, 1 tsp oregano, ¼ tsp chilli powder', f:'a squeeze of lime and fresh coriander', go:{ protein:['pork','turkey','beef','fish','prawns','tofu'], grain:['tortillas','rice'], side:['tomatoes','greenpepper','cucumber','carrots'] } },
  { id:'fivespice', w:'Five-spice', pre:'Five-spice', p:'1 tsp five-spice made only from spices, 1 tsp ground ginger, 1 tbsp soy sauce (tamari if you avoid wheat)', f:'spring onion greens', go:{ protein:['duck','pork','edamame','beef','tofu','tempeh','chicken'], grain:['noodles','rice'], side:['beansprouts','bokchoy','broccoli','carrots'] } },
  { id:'jerk', w:'Jerk', pre:'Jerk', p:'1 tsp allspice, 1 tsp dried thyme, ½ tsp cinnamon, ½ tsp black pepper, ¼ tsp cayenne, 1 tsp brown sugar', f:'a squeeze of lime and spring onion greens', go:{ protein:['pork','chicken','fish','tofu','prawns'], grain:['plantain','sweetpotato','rice','potatoes'], side:['kale','cabbage','cucumber','carrots'] } },
- { id:'zaatar', w:'Za’atar', pre:'Za’atar', p:'2 tsp dried thyme, 1 tsp sumac, 1 tsp sesame seeds, ½ tsp cumin', f:'a squeeze of lemon', go:{ protein:['salmon','chicken','lamb','fish','chickpeas'], grain:['quinoa','potatoes'], side:['tomatoes','aubergine','cucumber','courgette','spinach'] } },
+ { id:'zaatar', w:'Za’atar', pre:'Za’atar', p:'2 tsp dried thyme, 1 tsp sumac, 1 tsp sesame seeds, ½ tsp cumin', f:'a squeeze of lemon', go:{ protein:['mackerel','salmon','chicken','lamb','fish','chickpeas'], grain:['buckwheat','quinoa','potatoes'], side:['tomatoes','aubergine','cucumber','courgette','spinach'] } },
  { id:'cajun', w:'Cajun', pre:'Cajun', p:'2 tsp smoked paprika, 1 tsp dried thyme, 1 tsp oregano, ½ tsp black pepper, ¼ tsp cayenne', f:'a squeeze of lemon', go:{ protein:['salmon','turkey','prawns','fish','chicken','tempeh'], grain:['polenta','sweetpotato','rice','potatoes'], side:['okra','greenbeans','courgette','broccoli'] } },
- { id:'lemonherb', w:'Lemon & herb', pre:'Lemon and herb', p:'zest of 1 lemon, 1 tsp dried thyme, 1 tsp dried rosemary, ½ tsp black pepper', f:'the juice of the lemon', go:{ protein:['salmon','turkey','pork','fish','chicken','lamb','lentils'], grain:['pasta','polenta','potatoes','quinoa'], side:['parsnips','kale','greenbeans','broccoli','carrots'] } },
+ { id:'lemonherb', w:'Lemon & herb', pre:'Lemon and herb', p:'zest of 1 lemon, 1 tsp dried thyme, 1 tsp dried rosemary, ½ tsp black pepper', f:'the juice of the lemon', go:{ protein:['mackerel','salmon','turkey','pork','fish','chicken','lamb','lentils'], grain:['buckwheat','pasta','polenta','potatoes','quinoa'], side:['parsnips','kale','greenbeans','broccoli','carrots'] } },
  { id:'garam', w:'Garam masala', pre:'Garam masala', p:'1 tsp cumin, 1 tsp ground coriander, ½ tsp turmeric, ½ tsp cinnamon, ¼ tsp ground cardamom, ¼ tsp black pepper', f:'fresh coriander', go:{ protein:['paneer','chicken','lamb','chickpeas','lentils','salmon'], grain:['rice','potatoes','millet'], side:['okra','spinach','aubergine','tomatoes'] } },
- { id:'jollof', w:'Jollof spice', pre:'Jollof-spiced', p:'2 tsp smoked paprika, 1 tsp dried thyme, ½ tsp ground ginger, ½ tsp white pepper, ¼ tsp cayenne', f:'a squeeze of lime', go:{ protein:['chicken','prawns','fish','turkey','tofu'], grain:['rice','plantain','yam'], side:['okra','greenpepper','tomatoes','kale'] } },
+ { id:'jollof', w:'Jollof spice', pre:'Jollof-spiced', p:'2 tsp smoked paprika, 1 tsp dried thyme, ½ tsp ground ginger, ½ tsp white pepper, ¼ tsp cayenne', f:'a squeeze of lime', go:{ protein:['mackerel','chicken','prawns','fish','turkey','tofu'], grain:['rice','plantain','yam'], side:['okra','greenpepper','tomatoes','kale'] } },
  { id:'berbere', w:'Berbere', pre:'Berbere', p:'2 tsp paprika, ½ tsp cumin, ½ tsp ground coriander, ½ tsp ground ginger, ¼ tsp cinnamon, ¼ tsp ground cardamom, ¼ tsp cayenne', f:'a squeeze of lemon', go:{ protein:['lamb','beef','chicken','lentils'], grain:['millet','rice','potatoes'], side:['kale','cabbage','carrots'] } },
  { id:'shawarma', w:'Shawarma', pre:'Shawarma', p:'1 tsp cumin, 1 tsp ground coriander, 1 tsp paprika, ½ tsp cinnamon, ½ tsp turmeric, ¼ tsp allspice', f:'a squeeze of lemon and fresh parsley', go:{ protein:['chicken','lamb','turkey','chickpeas'], grain:['rice','potatoes','quinoa'], side:['tomatoes','cucumber','cabbage','aubergine'] } },
- { id:'periperi', w:'Peri-peri', pre:'Peri-peri', p:'2 tsp paprika, 1 tsp oregano, ½ tsp chilli flakes, ½ tsp black pepper, zest of 1 lemon', f:'the juice of the lemon', go:{ protein:['chicken','prawns','turkey','pork','salmon'], grain:['rice','sweetpotato','polenta'], side:['greenpepper','cabbage','broccoli'] } },
+ { id:'periperi', w:'Peri-peri', pre:'Peri-peri', p:'2 tsp paprika, 1 tsp oregano, ½ tsp chilli flakes, ½ tsp black pepper, zest of 1 lemon', f:'the juice of the lemon', go:{ protein:['mackerel','chicken','prawns','turkey','pork','salmon'], grain:['rice','sweetpotato','polenta'], side:['greenpepper','cabbage','broccoli'] } },
  { id:'lemongrass', w:'Lemongrass', pre:'Lemongrass', p:'1 stalk of lemongrass, very finely chopped, 1 tsp grated ginger, zest of 1 lime, ¼ tsp chilli flakes, 1 tbsp soy sauce (tamari if you avoid wheat)', f:'the juice of the lime and fresh coriander', go:{ protein:['pork','prawns','chicken','fish','salmon','tofu'], grain:['noodles','rice'], side:['beansprouts','bokchoy','greenbeans','greenpepper'] } },
- { id:'gochugaru', w:'Korean chilli', pre:'Korean chilli', p:'2 tsp gochugaru (Korean chilli flakes), 1 tbsp soy sauce (tamari if you avoid wheat), 1 tsp sesame oil, 1 tsp sugar, ½ tsp ground ginger', f:'sesame seeds and spring onion greens', go:{ protein:['beef','pork','tofu','salmon','edamame','duck'], grain:['rice','noodles'], side:['beansprouts','cucumber','spinach','cabbage'] } } ],
+ { id:'gochugaru', w:'Korean chilli', pre:'Korean chilli', p:'2 tsp gochugaru (Korean chilli flakes), 1 tbsp soy sauce (tamari if you avoid wheat), 1 tsp sesame oil, 1 tsp sugar, ½ tsp ground ginger', f:'sesame seeds and spring onion greens', go:{ protein:['mackerel','beef','pork','tofu','salmon','edamame','duck'], grain:['buckwheat','rice','noodles'], side:['beansprouts','cucumber','spinach','cabbage'] } } ],
 protein: [
  { id:'chicken', w:'Chicken', b:['Boneless chicken thighs','300g'], s:'Cook the chicken. Hot pan, the rest of the oil. Turn it now and then until browned and cooked through, with no pink left.' },
  { id:'beef', w:'Beef', b:['Beef steak, in strips','300g'], s:'Sear the beef. Very hot pan, the rest of the oil, one layer. Leave it to brown before you turn it.' },
@@ -132,6 +134,7 @@ protein: [
  { id:'turkey', w:'Turkey', b:['Turkey breast steaks','300g'], s:'Cook the turkey. Medium-high heat, the rest of the oil. About 4 minutes a side, with no pink left in the middle.' },
  { id:'duck', w:'Duck', b:['Duck breasts','2'], s:'Cook the duck. Skin down in a cold pan, medium heat, about 10 minutes until crisp. Turn it for 6 more, then let it rest.' },
  { id:'salmon', w:'Salmon', b:['Salmon fillets','2'], s:'Cook the salmon. Medium-high heat, the rest of the oil, skin down first. About 4 minutes a side, until it flakes easily.' },
+ { id:'mackerel', w:'Mackerel', b:['Fresh mackerel fillets','2 large'], s:'Cook the mackerel. Medium-high heat, the rest of the oil, skin down first. About 3 minutes, then turn it for 1 more, until it flakes easily.' },
  { id:'paneer', w:'Paneer', max:'40g', eq:'A bit more than a matchbox', b:['Paneer, in cubes','80g'], s:'Brown the paneer. Medium heat, the rest of the oil. Turn it until every side is golden.' },
  { id:'edamame', w:'Edamame', v:1, max:'90g', eq:'One cupped handful', b:['Shelled edamame beans, defrosted','180g'], s:'Toss the edamame. Medium-high heat, the rest of the oil. About 4 minutes, until hot and starting to blister.' } ],
 grain: [
@@ -143,6 +146,7 @@ grain: [
  { id:'sweetpotato', w:'Sweet potato', n:'sweet potato', max:'75g', eq:'A third of a medium one', b:['Sweet potato, in chunks','150g'], s:'Boil the sweet potato. Salted water, bring to a boil, cook until a knife slides in. Drain.' },
  { id:'plantain', w:'Plantain', b:['Plantain, peeled and sliced','1'], s:'Fry the plantain. Medium heat, a little extra oil. About 3 minutes a side, until golden and soft inside.' },
  { id:'polenta', w:'Polenta', b:['Quick-cook polenta','100g'], s:'Stir the polenta. Whisk it into 500ml of simmering salted water. Keep stirring until thick, as the packet says.' },
+ { id:'buckwheat', w:'Buckwheat', max:'120g', eq:'One small fist, once cooked', b:['Buckwheat','80g'], s:'Start the buckwheat. Rinse it. 200ml water, lid on, simmer about 12 minutes until tender. Drain off any water left.' },
  { id:'millet', w:'Millet', max:'140g', eq:'One small fist, once cooked', b:['Millet','80g'], s:'Start the millet. Rinse it. 200ml water, lid on, simmer until the water has gone. Then fluff it with a fork.' },
  { id:'yam', w:'Yam', max:'80g', eq:'One thick slice', b:['Yam, peeled, in chunks','160g'], s:'Boil the yam. Salted water, bring to a boil, cook until completely soft. Drain. Never eat it raw.' },
  { id:'pasta', w:'Pasta', n:'pasta', b:['Corn or quinoa pasta','160g'], s:'Boil the pasta. Plenty of salted water, as the packet says. Keep a splash of the water, then drain.' } ],
@@ -165,6 +169,70 @@ side: [
 
 const KEYS = ['spice','protein','grain','side'];
 const NAME = { spice:'Seasoning', protein:'Protein', grain:'Carb', side:'Side' };
+/* Plate meals get a dressing. d: what's in it. top: what to scatter over at the end. */
+const DRESS = {
+ tandoori:{ d:'1 tbsp olive oil, juice of ½ lemon, ½ tsp cumin' }, raselhanout:{ d:'1 tbsp olive oil, juice of ½ lemon', top:'fresh mint' },
+ taco:{ d:'1 tbsp olive oil, juice of 1 lime', top:'fresh coriander' }, fivespice:{ d:'1 tbsp rice vinegar, 1 tsp sesame oil, 1 tsp grated ginger', top:'spring onion greens' },
+ jerk:{ d:'1 tbsp olive oil, juice of 1 lime, 1 tsp maple syrup', top:'spring onion greens' }, zaatar:{ d:'1 tbsp olive oil, juice of ½ lemon, ½ tsp sumac' },
+ cajun:{ d:'1 tbsp olive oil, juice of ½ lemon, 1 tsp mustard' }, lemonherb:{ d:'1 tbsp olive oil, the juice of the lemon, 1 tsp mustard, 1 tsp capers' },
+ garam:{ d:'1 tbsp olive oil, juice of ½ lemon, 1 tsp grated ginger', top:'fresh coriander' }, jollof:{ d:'1 tbsp olive oil, juice of 1 lime, ¼ tsp smoked paprika' },
+ berbere:{ d:'1 tbsp olive oil, juice of ½ lemon, 1 tsp mustard' }, shawarma:{ d:'1 tbsp olive oil, juice of ½ lemon', top:'fresh parsley' },
+ periperi:{ d:'1 tbsp olive oil, the juice of the lemon, ½ tsp oregano' }, lemongrass:{ d:'the juice of the lime, 1 tsp sesame oil, 1 tsp maple syrup', top:'fresh coriander' },
+ gochugaru:{ d:'1 tbsp rice vinegar, 1 tsp sesame oil, 1 tsp maple syrup', top:'1 tsp sesame seeds and some spring onion greens' } };
+/* Breakfast. k: sw is sweet, sv is savoury. The two never mix. */
+const BNAME = { spice:'Flavour', grain:'Base', protein:'On top', side:'Fruit or veg' };
+const BREAKFAST = {
+spice: [
+ { id:'cinnamon', k:'sw', w:'Cinnamon', pre:'Cinnamon', p:'1 tsp cinnamon, a pinch of nutmeg', f:'a drizzle of maple syrup' },
+ { id:'cardamom', k:'sw', w:'Cardamom', pre:'Cardamom', p:'½ tsp ground cardamom, ¼ tsp cinnamon', f:'a drizzle of maple syrup' },
+ { id:'gingery', k:'sw', w:'Ginger', pre:'Ginger', p:'1 tsp ground ginger, ½ tsp cinnamon', f:'a drizzle of maple syrup' },
+ { id:'vanilla', k:'sw', w:'Vanilla', pre:'Vanilla', p:'1 tsp vanilla extract, a pinch of salt', f:'a drizzle of maple syrup' },
+ { id:'masala', k:'sv', w:'Masala', pre:'Masala', p:'½ tsp cumin, ½ tsp turmeric, ¼ tsp chilli powder', f:'fresh coriander', go:{ protein:['eggs','tofuscramble','paneerb'], grain:['toast','hash','tortillab'], side:['tomatob','spinachb','pepperb'] } },
+ { id:'smoky', k:'sv', w:'Smoky', pre:'Smoky', p:'1 tsp smoked paprika, ½ tsp cumin, ½ tsp oregano', f:'a squeeze of lime', go:{ protein:['eggs','tofuscramble','feta'], grain:['tortillab','hash','polentab'], side:['tomatob','pepperb','kaleb'] } },
+ { id:'zaatarb', k:'sv', w:'Za’atar', pre:'Za’atar', p:'1 tsp dried thyme, ½ tsp sumac, 1 tsp sesame seeds', f:'a squeeze of lemon', go:{ protein:['eggs','feta','sardines'], grain:['toast','hash'], side:['tomatob','courgetteb','spinachb'] } },
+ { id:'soyginger', k:'sv', w:'Soy & ginger', pre:'Soy and ginger', p:'1 tbsp soy sauce (tamari if you avoid wheat), 1 tsp grated ginger, 1 tsp sesame oil', f:'spring onion greens', go:{ protein:['eggs','tofuscramble'], grain:['congee'], side:['spinachb','kaleb'] } },
+ { id:'herby', k:'sv', w:'Herby', pre:'Herby', p:'1 tbsp chopped chives, ½ tsp dried thyme, ½ tsp black pepper', f:'a squeeze of lemon', go:{ protein:['eggs','feta','sardines'], grain:['toast','hash','polentab'], side:['spinachb','courgetteb','kaleb'] } } ],
+grain: [
+ { id:'oats', k:'sw', w:'Oats', n:'porridge', b:['Porridge oats','80g'], s:'Make the porridge. 300ml water and the milk, medium heat. Stir about 5 minutes until creamy.' },
+ { id:'buckwheatb', pic:'buckwheat', k:'sw', w:'Buckwheat', n:'buckwheat porridge', max:'120g', eq:'One small fist, once cooked', b:['Buckwheat','80g'], s:'Make the porridge. Rinse the buckwheat. 250ml water, simmer about 12 minutes until tender. Add the milk and simmer until creamy.' },
+ { id:'quinoab', pic:'quinoa', k:'sw', w:'Quinoa', n:'quinoa porridge', max:'140g', eq:'One fist, once cooked', b:['Quinoa','100g'], s:'Make the porridge. Rinse the quinoa well. 250ml water, simmer about 15 minutes until tender. Add the milk and simmer until creamy.' },
+ { id:'milletb', pic:'millet', k:'sw', w:'Millet', n:'millet porridge', max:'140g', eq:'One small fist, once cooked', b:['Millet','80g'], s:'Make the porridge. Rinse the millet. 300ml water, simmer about 20 minutes until soft. Add the milk and simmer until creamy.' },
+ { id:'toast', k:'sv', w:'Toast', n:'toast', b:['Gluten-free bread','4 slices'], note:'No honey, inulin or garlic. Check the label', s:'Make the toast. Golden on both sides.', last:1 },
+ { id:'hash', pic:'potatoes', k:'sv', w:'Potatoes', n:'potatoes', b:['Baby potatoes, in small cubes','400g'], s:'Boil the potatoes. Salted water, about 8 minutes, until a knife slides in. Drain.' },
+ { id:'tortillab', pic:'tortillas', k:'sv', w:'Tortillas', n:'corn tortillas', max:'2', eq:'Two small corn ones', b:['Small corn tortillas','4'], s:'Warm the tortillas. Dry pan, 30 seconds a side. Wrap them in a clean cloth.', last:1 },
+ { id:'congee', k:'sv', w:'Congee', n:'congee', b:['Jasmine rice','80g'], s:'Start the congee. Rinse the rice. 1 litre of water, bring to a boil, then simmer about 40 minutes until thick and soft. Stir it now and then.' },
+ { id:'polentab', pic:'polenta', k:'sv', w:'Polenta', n:'polenta', b:['Quick-cook polenta','80g'], s:'Stir the polenta. Whisk it into 400ml of simmering salted water. Keep stirring until thick, as the packet says.' } ],
+protein: [
+ { id:'yoghurt', k:'sw', w:'Yoghurt', n:'yoghurt', b:['Plain lactose-free yoghurt','200g'], s:'Spoon the yoghurt. Keep it cold until the porridge is in the bowls, then spoon it on.' },
+ { id:'peanutbutter', k:'sw', v:1, w:'Peanut butter', n:'peanut butter', max:'20g', eq:'One heaped tablespoon', b:['Peanut butter, just peanuts and salt','40g'], s:'Loosen the peanut butter. Stir in a splash of hot water until it runs off the spoon.' },
+ { id:'walnuts', k:'sw', v:1, w:'Walnuts', n:'walnuts', max:'20g', eq:'A small handful', b:['Walnuts','40g'], s:'Toast the walnuts. Dry pan, medium heat, about 3 minutes, until they smell nutty. Chop them roughly.' },
+ { id:'seeds', k:'sw', v:1, w:'Pumpkin seeds', n:'pumpkin seeds', max:'20g', eq:'A small handful', b:['Pumpkin seeds','40g'], s:'Toast the pumpkin seeds. Dry pan, medium heat, about 3 minutes, until they start to pop.' },
+ { id:'chia', k:'sw', v:1, w:'Chia seeds', n:'chia seeds', max:'12g', eq:'One tablespoon', b:['Chia seeds','24g'], s:'Stir in the chia seeds. Off the heat, into the porridge. Leave it 5 minutes to thicken, and add a splash of water if it gets too stiff.' },
+ { id:'eggs', k:'sv', w:'Eggs', n:'eggs', b:['Eggs','4'], s:'Scramble the eggs. Beat them, then pour them in. Low heat, stir gently until fully set.' },
+ { id:'tofuscramble', pic:'tofu', k:'sv', v:1, w:'Tofu', n:'scrambled tofu', max:'140g', eq:'Half a 280g pack', b:['Firm tofu','280g'], s:'Scramble the tofu. Pat it dry and crumble it in. Medium-high heat, about 5 minutes, until golden in places.' },
+ { id:'paneerb', pic:'paneer', k:'sv', w:'Paneer', n:'paneer', max:'40g', eq:'A bit more than a matchbox', b:['Paneer, in cubes','80g'], s:'Brown the paneer. Medium heat, in the same pan. Turn it until every side is golden.' },
+ { id:'feta', k:'sv', w:'Feta', n:'feta', b:['Feta','80g'], s:'Crumble the feta. No cooking. Off the heat, scatter it over so it softens.' },
+ { id:'sardines', k:'sv', w:'Sardines', n:'sardines', b:['Tinned sardines in olive oil, drained','1 tin'], note:'Plain ones, with no onion or garlic', s:'Warm the sardines. Medium heat, in the same pan, 2 minutes, until hot through.' } ],
+side: [
+ { id:'blueberries', k:'sw', w:'Blueberries', max:'80g', eq:'One small handful', b:['Blueberries, fresh or frozen','160g'], s:'Warm the blueberries. Small pan, 2 minutes, until they start to burst.' },
+ { id:'strawberries', k:'sw', w:'Strawberries', max:'60g', eq:'About 5 medium ones', b:['Strawberries','120g'], s:'Slice the strawberries. Wash them, tops off, then slice.' },
+ { id:'raspberries', k:'sw', w:'Raspberries', max:'60g', eq:'About 15', b:['Raspberries','120g'], s:'Rinse the raspberries. Crush a few with a fork so the juice runs.' },
+ { id:'kiwi', k:'sw', w:'Kiwi', max:'1', eq:'One small one', b:['Kiwis','2'], s:'Peel the kiwi. Slice it into rounds.' },
+ { id:'orange', k:'sw', w:'Orange', max:'80g', eq:'Half a large one', b:['Orange, peeled','160g'], s:'Slice the orange. Peel and white bits off, then cut it into rounds.' },
+ { id:'pineapple', k:'sw', w:'Pineapple', max:'80g', eq:'One thick ring', b:['Fresh pineapple, in chunks','160g'], s:'Char the pineapple. Hot dry pan, 2 minutes a side, until golden.' },
+ { id:'spinachb', pic:'spinach', k:'sv', w:'Spinach', max:'80g', eq:'Two fists, raw', b:['Spinach','160g'], s:'Wilt the spinach. Straight into the spices. It’s ready when it collapses.' },
+ { id:'tomatob', pic:'tomatoes', k:'sv', w:'Tomatoes', max:'60g', eq:'Half a medium one', b:['Tomatoes, chopped','120g'], s:'Soften the tomatoes. Into the spices, medium heat, about 4 minutes, until they break down.' },
+ { id:'courgetteb', pic:'courgette', k:'sv', w:'Courgette', max:'60g', eq:'A third of a medium one', b:['Courgette, grated','120g'], s:'Cook the courgette. Into the spices, medium-high heat, about 4 minutes, until soft.' },
+ { id:'pepperb', pic:'greenpepper', k:'sv', w:'Green pepper', max:'80g', eq:'Half a medium one', b:['Green pepper, sliced thinly','1'], s:'Cook the pepper. Into the spices, medium-high heat, about 6 minutes, until soft.' },
+ { id:'kaleb', pic:'kale', k:'sv', w:'Kale', b:['Kale, stalks out, torn','100g'], s:'Cook the kale. Into the spices with a splash of water, lid on for 3 minutes. Then stir until tender.' } ] };
+const BKEYS = ['spice','grain','protein','side'];
+const total = (d) => ['sw', 'sv', undefined].reduce((n, k) => n + KEYS.reduce((m, q) => m * d[q].filter((x) => x.k === k).length, 1), 0);
+/* the steps for a breakfast: porridge, or one pan and something to put it on */
+function brekSteps(S, P, G, D, split) {
+  const g = { ...split(G.s), u: [G] }, p = { ...split(P.s), u: [P] }, d = { ...split(D.s), u: [D] };
+  if (S.k === 'sw') return [{ ...g, s: g.s + ' Stir in the ' + S.w.toLowerCase() + ' mix.', u: [G, 'milk'], spice: 1 }, ...(P.id === 'yoghurt' ? [d] : P.id === 'chia' ? [p, d] : [p, d]), { t: 'Serve', s: 'Porridge into two bowls. ' + (P.id === 'yoghurt' ? 'Spoon the yoghurt on' : P.id === 'chia' ? 'Put the fruit on' : 'Add the ' + P.n) + (P.id === 'chia' ? '' : ', then the fruit') + '. Finish with ' + S.f + '.', u: P.id === 'yoghurt' ? [P] : [] }];
+  return [...(G.last ? [] : [g]), { t: 'Wake up the spices', s: 'Big pan, low heat, the garlic oil' + (S.id === 'soyginger' ? ', soy' : '') + ' and the ' + (S.id === 'herby' ? 'herbs' : S.id === 'soyginger' ? 'ginger' : S.w.toLowerCase() + ' spices') + '. Stir for 30 seconds, until it smells good.', u: ['oil'], spice: 1 }, d, p, ...(G.last ? [g] : []), { t: 'Serve', s: (G.id === 'tortillab' ? 'Fill the tortillas' : G.id === 'toast' ? 'Pile it on the toast' : G.id === 'congee' ? 'Ladle the congee into two bowls and pile it on top' : 'Pile it on the ' + G.n) + '. Taste it, and add salt if it needs it. Finish with ' + S.f + '.', u: [] }];
+}
 const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
 /* One-pot versions. n: name in the pot. brown: brown it first, then lift it out. cut: how to cut it.
    early: goes in with the stock, minutes. late: goes in near the end, minutes. top: goes on at the table. No entry: cooked on its own. */
@@ -177,6 +245,7 @@ const POT = {
  duck:{ n:'duck', meat:1, brown:'Take the skin off and slice it thinly first.', late:6, ok:'The duck is ready when there’s no pink left.' },
  fish:{ n:'fish', late:5, ok:'Leave the fish in big chunks. It’s ready when it flakes easily.' },
  salmon:{ n:'salmon', late:5, ok:'Take the skin off the salmon and leave it in big chunks. It’s ready when it flakes easily.' },
+ mackerel:{ n:'mackerel', late:4, ok:'Take the skin off and leave the mackerel in big chunks. It’s ready when it flakes easily.' },
  prawns:{ n:'prawn', in:'prawns', late:3, ok:'The prawns are ready when pink all the way through.' },
  tofu:{ n:'tofu', brown:'Pat it dry first.', late:3, ok:'' },
  tempeh:{ n:'tempeh', brown:'Turn it until deep golden.', late:8, ok:'' },
@@ -222,12 +291,29 @@ function potSteps(form, S, P, G, D, split) {
 }
 
 class Component extends DCLogic {
-  state = { at: { spice:'tandoori', protein:'prawns', grain:'potatoes', side:'greenbeans' }, have: {}, form: 'plate', vegan: false, tip: '', cooking: false, step: 0 };
+  state = { at: { spice:'tandoori', protein:'prawns', grain:'potatoes', side:'greenbeans' }, have: {}, mode: 'meal', form: 'plate', vegan: false, tip: '', cooking: false, step: 0 };
   goCook(on) { clearInterval(this.timer); this.setState({ cooking: on, step: 0 }); try { window.scrollTo(0, 0); } catch (e) {} }
   componentWillUnmount() { clearInterval(this.timer); }
-  list(k) { return k === 'protein' && this.state.vegan ? DATA[k].filter((x) => x.v) : DATA[k]; }
-  get(k) { return DATA[k].find((x) => x.id === this.state.at[k]); }
-  move(k, d) { clearInterval(this.timer); const l = this.list(k); const i = l.findIndex((x) => x.id === this.state.at[k]); this.setState({ tip: '', at: { ...this.state.at, [k]: l[(i + d + l.length) % l.length].id } }); }
+  brek() { return this.state.mode === 'breakfast'; }
+  data() { return this.brek() ? BREAKFAST : DATA; }
+  /* everything on the shelf, and what goes with the flavour you're on */
+  all(k) { return k === 'protein' && this.state.vegan ? this.data()[k].filter((x) => x.v) : this.data()[k]; }
+  list(k, kind) { const l = this.all(k); return this.brek() && k !== 'spice' ? l.filter((x) => x.k === (kind || this.get('spice').k)) : l; }
+  get(k) { return this.data()[k].find((x) => x.id === this.state.at[k]); }
+  setMode(mode) {
+    if (mode === this.state.mode) return;
+    clearInterval(this.timer);
+    this.kept = this.kept || { breakfast: { at: { spice:'cinnamon', grain:'oats', protein:'walnuts', side:'blueberries' }, have: {} } };
+    this.kept[this.state.mode] = { at: this.state.at, have: this.state.have };
+    this.setState({ mode, ...this.kept[mode], tip: '' });
+    if (this.state.vegan && !this.get('protein').v) this.setState({ at: { ...this.state.at, protein: this.list('protein')[0].id } });
+    if (window.track) window.track('meal_type', { type: mode });
+  }
+  move(k, d) { clearInterval(this.timer); const l = this.list(k); const i = l.findIndex((x) => x.id === this.state.at[k]); const was = this.get('spice').k, at = { ...this.state.at, [k]: l[(i + d + l.length) % l.length].id };
+    this.setState({ tip: '', at });
+    /* from sweet to savoury or back: the other rows follow */
+    if (this.brek() && this.get('spice').k !== was) { ['grain', 'protein', 'side'].forEach((q) => { const go = this.get('spice').go, l2 = this.list(q); at[q] = (l2.find((x) => go && go[q].includes(x.id)) || l2[0]).id; }); this.setState({ at: { ...at } }); }
+  }
   toggle(k, id) {
     clearInterval(this.timer);
     const on = !this.state.have[id];
@@ -236,16 +322,19 @@ class Component extends DCLogic {
   setVegan() {
     clearInterval(this.timer);
     const vegan = !this.state.vegan; const at = { ...this.state.at }; const have = { ...this.state.have };
-    if (vegan) { DATA.protein.forEach((x) => { if (!x.v) have[x.id] = false; }); if (!this.get('protein').v) at.protein = 'tofu'; }
+    if (vegan) { this.data().protein.forEach((x) => { if (!x.v) have[x.id] = false; }); if (!this.get('protein').v) at.protein = this.data().protein.find((x) => x.v && x.k === this.get('spice').k && (this.brek() || x.id === 'tofu')).id; }
     this.setState({ vegan, at, have, tip: '' });
   }
+  /* breakfast: are the picks mostly sweet or savoury? */
+  kind() { const n = { sw: 0, sv: 0 }; ['grain', 'protein', 'side'].forEach((k) => this.all(k).forEach((x) => { if (this.state.have[x.id]) n[x.k] += 1; })); return n.sw === n.sv ? (n.sw ? pickOne(['sw', 'sv']) : '') : n.sw > n.sv ? 'sw' : 'sv'; }
   mix() {
-    const own = (k) => this.list(k).filter((x) => this.state.have[x.id]).map((x) => x.id);
-    const pool = (k) => (own(k).length ? own(k) : this.list(k).map((x) => x.id));
-    const P = pool('protein');
-    const spices = DATA.spice.filter((s) => s.id !== this.state.at.spice && s.go.protein.some((p) => P.includes(p)));
-    const sp = pickOne(spices.length ? spices : DATA.spice);
-    const fit = (k) => { const good = pool(k).filter((x) => sp.go[k].includes(x)); return pickOne(good.length ? good : pool(k)); };
+    const kind = this.brek() ? this.kind() || pickOne(['sw', 'sv']) : undefined;
+    const own = (k) => this.list(k, kind).filter((x) => this.state.have[x.id]).map((x) => x.id);
+    const pool = (k) => (own(k).length ? own(k) : this.list(k, kind).map((x) => x.id));
+    const P = pool('protein'), all = this.data().spice.filter((s) => s.k === kind);
+    const spices = all.filter((s) => s.id !== this.state.at.spice && (!s.go || s.go.protein.some((p) => P.includes(p))));
+    const sp = pickOne(spices.length ? spices : all);
+    const fit = (k) => { const good = pool(k).filter((x) => !sp.go || sp.go[k].includes(x)); return pickOne(good.length ? good : pool(k)); };
     return { spice: sp.id, protein: fit('protein'), grain: fit('grain'), side: fit('side') };
   }
   shuffle() {
@@ -255,44 +344,55 @@ class Component extends DCLogic {
     let n = 0;
     this.timer = setInterval(() => {
       n += 1; const at = {};
-      KEYS.forEach((k, i) => { at[k] = n >= 5 + i * 3 ? end[k] : pickOne(this.list(k)).id; });
+      KEYS.forEach((k, i) => { at[k] = n >= 5 + i * 3 ? end[k] : pickOne(this.list(k, this.brek() ? this.data().spice.find((x) => x.id === end.spice).k : undefined)).id; });
       this.setState({ at, tip: '' });
       if (n >= 14) clearInterval(this.timer);
     }, 85);
   }
   renderVals() {
-    const bands = KEYS.map((k, i) => {
+    const brek = this.brek(), NM = brek ? BNAME : NAME, order = brek ? BKEYS : KEYS;
+    const bands = order.map((k, i) => {
       const x = this.get(k); const n = x.w.length; const pink = i % 2 === 0;
       const st = n <= 6 ? 90 : n <= 10 ? 84 : 72;
-      return { k, label: NAME[k], w: x.w, bg: pink ? '#FFC2D1' : '#FFD84D', ink: pink ? '#B3200C' : '#0C4A35',
+      return { k, label: NM[k], w: x.w, bg: pink ? '#FFC2D1' : '#FFD84D', ink: pink ? '#B3200C' : '#0C4A35',
         stretch: st + '%', size: 'min(166px, ' + (n <= 10 ? 13 : 11) + 'vw)', max: x.max || '', isMax: !!x.max, isFree: k !== 'spice' && !x.max,
         tipOn: this.state.tip === k, eq: x.eq || '', tipLabel: (x.max || '') + ' each at most. No scales? See what that looks like',
         down: (e) => { this.x0 = e.clientX; }, up: (e) => { const d = e.clientX - (this.x0 ?? e.clientX); this.x0 = null; if (Math.abs(d) > 45) this.move(k, d < 0 ? 1 : -1); },
-        prev: () => this.move(k, -1), next: () => this.move(k, 1), prevL: 'Previous ' + NAME[k].toLowerCase(), nextL: 'Next ' + NAME[k].toLowerCase(),
+        prev: () => this.move(k, -1), next: () => this.move(k, 1), prevL: 'Previous ' + NM[k].toLowerCase(), nextL: 'Next ' + NM[k].toLowerCase(),
         tip: () => this.setState({ tip: this.state.tip === k ? '' : k }) };
     });
-    const shelf = ['protein','grain','side'].map((k) => ({ label: NAME[k], items: this.list(k).map((x) => { const on = !!this.state.have[x.id]; return { w: x.w, src: PIC[x.id] || PIC.tofu, on, bg: on ? '#0C4A35' : '#ffffff', ink: on ? '#ffffff' : '#14231C', tap: () => this.toggle(k, x.id) }; }) }));
+    const shelf = (brek ? ['grain','protein','side'] : ['protein','grain','side']).map((k) => ({ label: NM[k], items: this.all(k).map((x) => { const on = !!this.state.have[x.id]; return { w: x.w, src: PIC[x.pic || x.id] || PIC.tofu, on, bg: on ? '#0C4A35' : '#ffffff', ink: on ? '#ffffff' : '#14231C', tap: () => this.toggle(k, x.id) }; }) }));
     const S = this.get('spice'), P = this.get('protein'), G = this.get('grain'), D = this.get('side');
     const nm = (x) => x.n || x.w.toLowerCase();
     const st = (t) => { const i = t.indexOf('. '); return { t: t.slice(0, i), s: t.slice(i + 2) }; };
     const grainLast = G.id === 'tortillas';
-    const form = this.state.form, pot = form !== 'plate';
-    const steps = (pot ? potSteps(form, S, P, G, D, st) : [...(grainLast ? [] : [st(G.s)]), { t: 'Mix the spice', s: blend(S) + ', ½ tsp salt and 1 tbsp of the garlic oil. Coat the ' + nm(P) + ' in it.' }, st(P.s), st(D.s), ...(grainLast ? [st(G.s)] : []), { t: 'Serve', s: 'Pile it all up. Finish with ' + S.f + '.' }]).map((x, i) => ({ ...x, n: i + 1 }));
-    const buy = [P, G, D].map((x) => ({ name: x.b[0], amount: x.b[1], src: PIC[x.id] || PIC.tofu, weigh: x.max ? 'Keep it to ' + x.max + ' each' + (['noodles','quinoa','millet'].includes(x.id) ? ', cooked' : '') : '', hasWeigh: !!x.max }));
-    buy.push({ name: 'Garlic oil', amount: '2 tbsp', src: PIC.oil, weigh: 'Instead of garlic', hasWeigh: true });
+    const form = brek ? 'plate' : this.state.form, pot = form !== 'plate', sweet = S.k === 'sw';
+    const dress = brek || pot ? null : DRESS[S.id];
+    const milk = this.state.vegan ? 'Almond milk' : 'Lactose-free milk';
+    const steps = (brek ? brekSteps(S, P, G, D, st) : pot ? potSteps(form, S, P, G, D, st) : [...(grainLast ? [] : [st(G.s)]), { t: 'Mix the spice', s: blend(S) + ', ½ tsp salt and 1 tbsp of the garlic oil. Coat the ' + nm(P) + ' in it.' }, st(P.s), st(D.s), ...(grainLast ? [st(G.s)] : []), { t: 'Dress it', s: 'Shake the dressing in a jar, or stir it in a cup.', dress: 1 }, { t: 'Serve', s: 'Pile it all up and spoon the dressing over.' + (dress && dress.top ? ' Finish with ' + dress.top + '.' : '') }]).map((x, i) => ({ ...x, n: i + 1 }));
+    const buy = [P, G, D].map((x) => ({ name: x.b[0], amount: x.b[1], src: PIC[x.pic || x.id] || PIC.tofu, weigh: x.max ? 'Keep it to ' + x.max + ' each' + (['noodles','quinoa','millet','buckwheat'].includes(x.pic || x.id) ? ', cooked' : '') : x.note || '', hasWeigh: !!x.max || !!x.note }));
+    if (brek) buy.unshift(buy.splice(1, 1)[0]);
+    if (sweet) buy.push({ name: milk, amount: '200ml', src: PIC.milk, weigh: '', hasWeigh: false }, { name: 'Maple syrup', amount: '2 tsp', src: PIC.spice, weigh: 'To finish', hasWeigh: true });
+    else
+ buy.push({ name: 'Garlic oil', amount: '2 tbsp', src: PIC.oil, weigh: 'Instead of garlic', hasWeigh: true });
     const STOCK = form === 'soup' ? '800ml' : '500ml';
     if (pot) buy.push({ name: 'Low-FODMAP stock', amount: STOCK, src: PIC.stock, weigh: (this.state.vegan ? 'Vegetable. ' : '') + 'No onion or garlic. Check the label', hasWeigh: true });
     if (form === 'stew') buy.push({ name: 'Cornflour', amount: '1 tbsp', src: PIC.cornflour, weigh: 'To thicken it', hasWeigh: true });
     const n = this.state.step, cur = steps[n] || steps[0], nxt = steps[n + 1];
-    const food = (x) => ({ a: x.b[1], n: x.b[0].toLowerCase(), src: PIC[x.id] || PIC.tofu });
+    const food = (x) => ({ a: x.b[1], n: x.b[0].toLowerCase(), src: PIC[x.pic || x.id] || PIC.tofu });
     const spiceStep = cur.t === 'Mix the spice' || !!cur.spice;
-    const used = pot ? cur.u.map((x) => (x === 'oil' ? { a: POT[P.id].brown ? '1 tbsp' : '2 tbsp', n: 'garlic oil', src: PIC.oil } : food(x))) : [P, G, D].filter((x) => cur.s && x.s.startsWith(cur.t)).map(food);
+    const used = pot || brek ? cur.u.map((x) => (x === 'milk' ? { a: '200ml', n: milk.toLowerCase(), src: PIC.milk } : x === 'oil' ? { a: !brek && POT[P.id].brown ? '1 tbsp' : '2 tbsp', n: 'garlic oil', src: PIC.oil } : food(x))) : [P, G, D].filter((x) => cur.s && x.s.startsWith(cur.t)).map(food);
     if (cur.stock) used.push({ a: STOCK, n: 'low-FODMAP stock', src: PIC.stock });
     if (cur.corn) used.push({ a: '1 tbsp', n: 'cornflour', src: PIC.cornflour });
     if (cur.t === 'Mix the spice') used.push({ a: '1 tbsp', n: 'garlic oil', src: PIC.oil });
-    const kit = { cooking: this.state.cooking, notCooking: !this.state.cooking, startCook: () => this.goCook(true), full: () => this.goCook(false), pct: Math.round(((n + 1) / steps.length) * 100) + '%', stepN: 'Step ' + (n + 1) + ' of ' + steps.length, sT: cur.t, sX: cur.s + (spiceStep ? ' That’s ' + S.p + '.' : ''), hasSNote: false, sNote: '', sNoteT: '', uses: used, hasTimer: false, timer: () => {}, timerL: '', timerBg: '#F1F4F2', hasPrev: n > 0, prev: () => this.setState({ step: n - 1 }), next: () => (nxt ? this.setState({ step: n + 1 }) : this.goCook(false)), nextL: nxt ? 'Next: ' + nxt.t.toLowerCase() : 'Dinner’s ready' };
+    const kit = { cooking: this.state.cooking, notCooking: !this.state.cooking, startCook: () => this.goCook(true), full: () => this.goCook(false), pct: Math.round(((n + 1) / steps.length) * 100) + '%', stepN: 'Step ' + (n + 1) + ' of ' + steps.length, sT: cur.t, sX: cur.s + (spiceStep ? ' That’s ' + S.p + '.' : '') + (cur.dress ? ' It’s ' + dress.d + '.' : ''), hasSNote: false, sNote: '', sNoteT: '', uses: used, hasTimer: false, timer: () => {}, timerL: '', timerBg: '#F1F4F2', hasPrev: n > 0, prev: () => this.setState({ step: n - 1 }), next: () => (nxt ? this.setState({ step: n + 1 }) : this.goCook(false)), nextL: nxt ? 'Next: ' + nxt.t.toLowerCase() : (brek ? 'Breakfast’s ready' : 'Food’s ready') };
+    const ideas = total(this.data()), step = ideas > 10000 ? 1000 : 100;
+    const mixed = brek && ['sw', 'sv'].every((q) => ['grain', 'protein', 'side'].some((k) => this.all(k).some((x) => x.k === q && this.state.have[x.id])));
     const got = Object.values(this.state.have).filter(Boolean).length;
-    return { ...kit, mixL: got ? 'Mix my dinner' : 'Surprise me', gotL: got ? got + ' picked' : 'Nothing picked yet', bands, shelf, steps, buy, spices: S.p, title: pot ? S.pre + ' ' + POT[P.id].n + ' ' + form + ' with ' + nm(G) + ' and ' + D.w.toLowerCase() : S.pre + ' ' + nm(P) + ' with ' + nm(G) + ' and ' + nm(D),
+    return { ...kit, mixL: got ? (brek ? 'Mix my breakfast' : 'Mix my meal') : 'Surprise me', gotL: got ? got + ' picked' + (mixed ? '. Sweet and savoury stay apart.' : '') : 'Nothing picked yet',
+      isMeal: !brek, dressing: dress ? dress.d : '', hasDress: !!dress, yours: brek ? 'Your breakfast' : 'Your meal', ideasL: 'More than ' + (Math.floor(ideas / step) * step).toLocaleString('en-GB') + (brek ? ' breakfast ideas' : ' meal ideas'),
+      subL: brek ? "Sweet or savoury. Tap everything you've got and I'll make a breakfast from it." : DATA.spice.length + ' seasonings, ' + DATA.protein.length + ' proteins, ' + DATA.grain.length + ' carbs, ' + DATA.side.length + " sides. Tap everything you've got and I'll make a meal from it.",
+      modes: [['meal', 'Lunch or dinner'], ['breakfast', 'Breakfast']].map(([m, w]) => { const on = m === this.state.mode; return { w, on, bg: on ? '#0C4A35' : 'transparent', ink: on ? '#ffffff' : '#0C4A35', tap: () => this.setMode(m) }; }), bands, shelf, steps, buy, spices: S.p, title: brek ? (sweet ? S.pre + ' ' + G.n + ' with ' + P.n + ' and ' + nm(D) : S.pre + ' ' + P.n + ' with ' + G.n + ' and ' + nm(D)) : pot ? S.pre + ' ' + POT[P.id].n + ' ' + form + ' with ' + nm(G) + ' and ' + D.w.toLowerCase() : S.pre + ' ' + nm(P) + ' with ' + nm(G) + ' and ' + nm(D),
       forms: ['plate','soup','stew'].map((f) => { const on = f === form; return { w: f[0].toUpperCase() + f.slice(1), on, bg: on ? '#FFD84D' : 'transparent', ink: on ? '#0C4A35' : '#ffffff', line: on ? '#FFD84D' : '#ffffff', tap: () => { this.setState({ form: f }); if (window.track) window.track('make_it', { style: f }); } }; }), shuffle: () => this.shuffle(), vegan: this.state.vegan, veganTap: () => this.setVegan(), vBg: this.state.vegan ? '#0C4A35' : 'transparent', vInk: this.state.vegan ? '#ffffff' : '#14231C' };
   }
 }
