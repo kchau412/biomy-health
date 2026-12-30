@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Biomy website home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=DM+Sans:wght@400..800&display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0C4A35}a:hover{color:#B3200C}
+:focus-visible{outline:3px solid #14231C;outline-offset:3px}
+input::placeholder{color:#55655D;opacity:1}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14231C; background: #fff; font-size: 18px; line-height: 1.5; overflow-x: clip">
+
+<header style="background: #FFC2D1">
+<div style="max-width: 1160px; margin: 0 auto; padding: 20px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px">
+<a href="Main.dc.html" aria-label="Biomy home" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><svg aria-hidden="true" viewBox="-48 -48 96 96" style="width: 51px; height: 51px; flex: none"><g stroke="#1A1512" stroke-width="6" stroke-linejoin="round"><path fill="#CC452D" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(60)" fill="#F9D967" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(120)" fill="#F1A2BA" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(180)" fill="#6FB66F" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(240)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(300)" fill="#F19F51" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><circle r="9" fill="#fff"></circle></g></svg><span style="font: 800 36px/1 'DM Sans', sans-serif; letter-spacing: -0.02em; color: #17231C">biomy</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-weight: 600; font-size: 17px">
+<a href="Learn.dc.html" style="color: #14231C; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 10px 0">What can I eat?</a>
+<a href="Mix.dc.html" style="color: #14231C; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 10px 0">What's in my fridge?</a>
+<a href="Recipes.dc.html" style="color: #14231C; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 10px 0">Recipes</a>
+<a href="#flora" style="color: #14231C; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 10px 0">Flora</a>
+<a href="#about" style="color: #14231C; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 10px 0">About</a>
+<a href="#waitlist" style="text-decoration: none; background: #0C4A35; color: #fff; border-radius: 14px; padding: 11px 20px; font-weight: 700">Join the waitlist</a>
+</nav>
+</div>
+</header>
+
+<section id="top" style="background: #FFC2D1">
+<div style="max-width: 1160px; margin: 0 auto; padding: 34px 28px 74px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 48px">
+<div style="flex: 1 1 500px; min-width: 0">
+<h1 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 78%; font-weight: 800; text-transform: uppercase; font-size: clamp(56px, 8.4vw, 112px); line-height: 0.9; color: #0C4A35">What do you miss eating?</h1>
+<p style="margin: 24px 0 0; max-width: 30em; font-size: 20px; text-wrap: pretty">Tell Flora. Get it back low-FODMAP, still tasting like yours.</p>
+<div style="margin-top: 24px; max-width: 520px; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 20px; padding: 8px 8px 8px 20px; box-shadow: 0 1px 3px rgba(20,35,28,.18)">
+<label for="dish" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Name a dish</label>
+<input id="dish" type="text" placeholder="Name any dish" style="flex: 1; min-width: 0; height: 48px; border: 0; background: none; font: 500 19px 'DM Sans', sans-serif; color: #14231C">
+<a href="Dish.dc.html" style="border-radius: 14px; background: #0C4A35; color: #fff; font-weight: 700; font-size: 17px; height: 48px; padding: 0 20px; text-decoration: none; display: inline-flex; align-items: center">Ask Flora</a>
+</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Dish.dc.html" style="border: 1.5px solid #0C4A35; color: #0C4A35; border-radius: 99px; box-sizing: border-box; height: 46px; padding: 0 17px; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center">Jollof</a>
+<a href="Dish.dc.html" style="border: 1.5px solid #0C4A35; color: #0C4A35; border-radius: 99px; box-sizing: border-box; height: 46px; padding: 0 17px; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center">Rajma</a>
+<a href="Dish.dc.html" style="border: 1.5px solid #0C4A35; color: #0C4A35; border-radius: 99px; box-sizing: border-box; height: 46px; padding: 0 17px; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center">Biryani</a>
+<a href="Dish.dc.html" style="border: 1.5px solid #0C4A35; color: #0C4A35; border-radius: 99px; box-sizing: border-box; height: 46px; padding: 0 17px; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center">Mapo tofu</a>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; position: relative; aspect-ratio: 1 / 1.02; max-width: 520px; margin: 0 auto">
+<img src="/_blob/3fdb260b3ccd049d8bd998cf424533c9" alt="Jollof rice in a blue-rimmed bowl" style="position: absolute; width: 62%; left: 0; top: 2%">
+<img src="/_blob/7a9f993dba3134a21598053bafaebfd0" alt="Three tacos on a plate" style="position: absolute; width: 44%; right: -2%; top: 0">
+<img src="/_blob/52c32497e2117dbd48f956ba90f77832" alt="Butter chicken in a copper bowl" style="position: absolute; width: 56%; right: -4%; bottom: 6%">
+<img src="/_blob/dcf467d42e11e25adcf7912993442483" alt="Mapo tofu in a black pot" style="position: absolute; width: 40%; left: 4%; bottom: 0">
+</div>
+</div>
+</section>
+
+<section id="learn" style="max-width: 1160px; margin: 0 auto; padding: 92px 28px 0">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -0.02em; color: #0C4A35">FODMAP sounds complicated. It isn't.</h2>
+<p style="margin: 14px 0 0; max-width: 34em; font-size: 19px">It's just an acronym. Six letters, and most of them are a type of carb that can stir up trouble.</p>
+
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 22px">
+<div style="flex: 1 1 230px; min-width: 0; box-sizing: border-box; background: #F1F4F2; border-radius: 28px; padding: 34px 32px"><div style="display: flex; justify-content: space-between; align-items: flex-end; height: 74px"><span style="font-family: Anybody, sans-serif; font-weight: 800; font-size: 74px; line-height: 0.8; color: #0C4A35">F</span><img src="/_blob/b8b6cdababa45aaf369e1d4779b0e896" alt="" style="width: 62px; height: 62px"></div><h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 800">Fermentable</h3><p style="margin: 5px 0 0; font-size: 17px; line-height: 1.45">Stuff that ferments in your gut like a tiny brewery you didn't ask for.</p></div>
+<div style="flex: 3 1 560px; min-width: 0; box-sizing: border-box; background: #F1F4F2; border-radius: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; padding: 34px 32px">
+<div style="flex: 1 1 300px; min-width: 0">
+<div style="font-family: Anybody, sans-serif; font-weight: 800; font-size: 74px; line-height: 0.85; color: #C9341C">O</div>
+<h3 style="margin: 16px 0 0; font-weight: 800; font-size: 32px; line-height: 1.1; letter-spacing: -0.01em">Oligosaccharides</h3>
+<p style="margin: 10px 0 0; font-size: 21px; line-height: 1.4; text-wrap: pretty">Sounds less like a carbohydrate and more like an oligarch who owns a superyacht.</p>
+<p style="margin: 10px 0 0; color: #4A5A52">Garlic, onion, wheat. The social butterflies that cause chaos.</p>
+</div>
+<img src="/_blob/83f638b92c7ce477a530a8783680831a" alt="An onion in sunglasses on a superyacht" style="flex: 1 1 320px; min-width: 0; width: 100%; max-width: 540px">
+</div>
+</div>
+
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 34px 30px">
+<div style="padding-top: 16px"><div style="display: flex; justify-content: space-between; align-items: flex-end; height: 74px"><span style="font-family: Anybody, sans-serif; font-weight: 800; font-size: 74px; line-height: 0.8; color: #0C4A35">D</span><img src="/_blob/fc521f9c7f596964d44c17d8f2e565f2" alt="" style="width: 62px; height: 62px; filter: drop-shadow(0 0 1px #5A6A62)"></div><h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 800">Disaccharides</h3><p style="margin: 5px 0 0; font-size: 17px; line-height: 1.45">Lactose. Milk's personality.</p></div>
+<div style="padding-top: 16px"><div style="display: flex; justify-content: space-between; align-items: flex-end; height: 74px"><span style="font-family: Anybody, sans-serif; font-weight: 800; font-size: 74px; line-height: 0.8; color: #0C4A35">M</span><img src="/_blob/aa7b7a79a573c49a04270bf4c15aab65" alt="" style="width: 62px; height: 62px"></div><h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 800">Monosaccharides</h3><p style="margin: 5px 0 0; font-size: 17px; line-height: 1.45">Fructose, honey, mango, apple, pear. Too much overwhelms your gut.</p></div>
+<div style="padding-top: 16px"><div style="display: flex; align-items: flex-end; height: 74px"><span style="font-family: Anybody, sans-serif; font-weight: 800; font-size: 74px; line-height: 0.8; color: #0C4A35">A</span></div><h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 800">And</h3><p style="margin: 5px 0 0; font-size: 17px; line-height: 1.45">Yes, literally just "and." They named a diet after the word "and."</p></div>
+<div style="padding-top: 16px"><div style="display: flex; justify-content: space-between; align-items: flex-end; height: 74px"><span style="font-family: Anybody, sans-serif; font-weight: 800; font-size: 74px; line-height: 0.8; color: #0C4A35">P</span><img src="/_blob/37dcc033b2ab2d4e8513f88081890c62" alt="" style="width: 62px; height: 62px"></div><h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 800">Polyols</h3><p style="margin: 5px 0 0; font-size: 17px; line-height: 1.45">Stone fruits, cauliflower, mushrooms, sugar-free gum.</p></div>
+</div>
+<p style="margin: 34px 0 0; font-size: 16px; color: #4A5A52"><a href="https://www.monashfodmap.com">Monash University</a> led the research into FODMAPs. Biomy isn't connected to Monash.</p>
+<a href="Learn.dc.html" style="display: inline-block; margin-top: 22px; background: #0C4A35; color: #fff; text-decoration: none; font-weight: 700; border-radius: 16px; padding: 15px 24px">What can I eat? Look it up</a>
+</section>
+
+<div id="mix" style="margin-top: 90px">
+<div style="background: #D7EBFA"><div style="max-width: 1160px; margin: 0 auto; padding: 50px 28px 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px">
+<div style="display: flex; align-items: center; gap: 22px; flex: 1 1 480px; min-width: 0"><svg aria-hidden="true" viewBox="-48 -48 96 96" style="width: 92px; height: 92px; flex: none; display: block"><g stroke="#1A1512" stroke-width="6" stroke-linejoin="round"><path fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(60)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(120)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(180)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(240)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(300)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><circle r="9" fill="#fff"></circle></g></svg><div><h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.02em">What's in your fridge?</h2><p style="margin: 8px 0 0; font-size: 19px">Swipe a row or use the arrows. Or shuffle, and I'll mix you a dinner.</p></div></div>
+<a href="Mix.dc.html" style="background: #0C4A35; color: #fff; text-decoration: none; font-weight: 700; border-radius: 16px; padding: 16px 26px">Pick what I've got</a>
+</div></div>
+<section aria-label="Your mix">
+<sc-for list="{{ bands }}" as="b" hint-placeholder-count="4">
+<div onPointerDown="{{ b.down }}" onPointerUp="{{ b.up }}" style="background: {{ b.bg }}; color: {{ b.ink }}; touch-action: pan-y; user-select: none; cursor: grab">
+<div style="max-width: 1160px; margin: 0 auto; padding: 12px 28px 10px">
+<div style="display: flex; align-items: center; gap: 14px; height: 46px"><h3 style="margin: 0; font-weight: 800; font-size: 22px">{{ b.label }}</h3><sc-if value="{{ b.tipOn }}" hint-placeholder-val="{{ false }}"><span role="status" style="background: #fff; color: #14231C; border-radius: 99px; padding: 5px 15px; font-weight: 700; font-size: 17px">No scales? {{ b.eq }}</span></sc-if>
+<span style="margin-left: auto; display: flex; gap: 8px"><button type="button" aria-label="{{ b.prevL }}" onClick="{{ b.prev }}" style="width: 44px; height: 44px; border: 2px solid currentColor; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" aria-label="{{ b.nextL }}" onClick="{{ b.next }}" style="width: 44px; height: 44px; border: 2px solid currentColor; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: min(146px, 13vw)">
+<span style="font-family: Anybody, sans-serif; font-weight: 720; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; line-height: 0.9; font-stretch: {{ b.stretch }}; font-size: {{ b.size }}">{{ b.w }}</span>
+<sc-if value="{{ b.isMax }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{ b.tipLabel }}" onClick="{{ b.tip }}" style="position: relative; flex: none; width: 104px; height: 104px; border: 0; border-radius: 50%; background: #C9341C; color: #fff; transform: rotate(9deg); font: 700 17px/1.05 'DM Sans', sans-serif; padding: 0; cursor: pointer"><span style="display: block; font: 900 30px/1 Anybody, sans-serif">{{ b.max }}</span>each<svg aria-hidden="true" viewBox="0 0 34 34" style="position: absolute; right: -10px; bottom: -8px; width: 38px; height: 38px"><circle cx="17" cy="17" r="15.5" fill="#fff" stroke="#1B1512" stroke-width="2.5"></circle><path d="M13.5 20.5c-6-5-2-13 3.5-13s9.5 8 3.5 13v2h-7z" fill="#FFD84D" stroke="#1B1512" stroke-width="2.2" stroke-linejoin="round"></path><path d="M14.5 26h5" stroke="#1B1512" stroke-width="2.4" stroke-linecap="round"></path></svg></button></sc-if>
+<sc-if value="{{ b.isFree }}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Help yourself" viewBox="0 0 100 100" style="width: 116px; height: 116px; flex: none; display: block"><path d="M50.0 0.0 L59.1 10.0 L71.7 5.0 L75.6 17.9 L89.1 18.8 L86.9 32.2 L98.7 38.9 L91.0 50.0 L98.7 61.1 L86.9 67.8 L89.1 81.2 L75.6 82.1 L71.7 95.0 L59.1 90.0 L50.0 100.0 L40.9 90.0 L28.3 95.0 L24.4 82.1 L10.9 81.2 L13.1 67.8 L1.3 61.1 L9.0 50.0 L1.3 38.9 L13.1 32.2 L10.9 18.8 L24.4 17.9 L28.3 5.0 L40.9 10.0Z" fill="#0C4A35"></path><g transform="rotate(-8 50 50)" fill="#FFD84D" text-anchor="middle" font-family="Anybody, sans-serif" font-weight="900"><text x="50" y="48" font-size="23">Help</text><text x="50" y="65" font-size="15">yourself</text></g></svg></sc-if>
+</div>
+</div>
+</div>
+</sc-for>
+</section>
+<div style="background: #0C4A35; color: #fff"><div style="max-width: 1160px; margin: 0 auto; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px">
+<p aria-live="polite" style="margin: 0; flex: 1 1 440px; min-width: 0; font-weight: 800; font-size: 25px; line-height: 1.2">{{ title }}</p>
+<div style="display: flex; gap: 12px"><button type="button" onClick="{{ shuffle }}" style="height: 58px; padding: 0 30px; border: 0; border-radius: 16px; background: #FFC2D1; color: #0C4A35; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">Shuffle</button><a href="Mix.dc.html" style="height: 58px; box-sizing: border-box; padding: 0 30px; border-radius: 16px; background: #fff; color: #0C4A35; font-weight: 700; font-size: 19px; display: grid; place-items: center; text-decoration: none">Cook this</a></div>
+</div></div>
+</div>
+
+<section id="recipes" style="background: #0C4A35; color: #fff">
+<div style="max-width: 1160px; margin: 0 auto; padding: 84px 28px 88px">
+<h2 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 78%; font-weight: 800; text-transform: uppercase; font-size: clamp(52px, 7.6vw, 98px); line-height: 0.9; color: #FFC2D1">The cultural gap</h2>
+<p style="margin: 22px 0 0; max-width: 29em; font-size: 22px; line-height: 1.45; text-wrap: pretty">Nobody told you how to cook Indian, Mexican, or West African food without garlic and onion. Biomy does.</p>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px 28px">
+<a href="Recipes.dc.html" style="color: #fff; text-decoration: none"><img src="/_blob/52c32497e2117dbd48f956ba90f77832" alt="" style="width: 100%; max-width: 250px; display: block"><span style="display: block; margin-top: 14px; font-weight: 800; font-size: 22px; line-height: 1.2">Butter chicken</span><span style="display: block; font-size: 17px">Indian</span></a>
+<a href="Recipes.dc.html" style="color: #fff; text-decoration: none"><img src="/_blob/3fdb260b3ccd049d8bd998cf424533c9" alt="" style="width: 100%; max-width: 250px; display: block"><span style="display: block; margin-top: 14px; font-weight: 800; font-size: 22px; line-height: 1.2">Jollof-style rice</span><span style="display: block; font-size: 17px">West African</span></a>
+<a href="Recipes.dc.html" style="color: #fff; text-decoration: none"><img src="/_blob/7a9f993dba3134a21598053bafaebfd0" alt="" style="width: 100%; max-width: 250px; display: block"><span style="display: block; margin-top: 14px; font-weight: 800; font-size: 22px; line-height: 1.2">Beef tacos</span><span style="display: block; font-size: 17px">Mexican</span></a>
+<a href="Recipes.dc.html" style="color: #fff; text-decoration: none"><img src="/_blob/dcf467d42e11e25adcf7912993442483" alt="" style="width: 100%; max-width: 250px; display: block"><span style="display: block; margin-top: 14px; font-weight: 800; font-size: 22px; line-height: 1.2">Mapo tofu</span><span style="display: block; font-size: 17px">Chinese</span></a>
+</div>
+<a href="Recipes.dc.html" style="display: inline-block; margin-top: 42px; background: #FFC2D1; color: #0C4A35; text-decoration: none; font-weight: 700; border-radius: 16px; padding: 15px 24px">See all the recipes</a>
+</div>
+</section>
+
+<section id="swaps" style="max-width: 1160px; margin: 0 auto; padding: 96px 28px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px">
+<div style="flex: 1 1 340px; min-width: 0">
+<img src="/_blob/aa549154028c362f2b5f9fa862783d51" alt="Ollie the onion, leaving with a red suitcase" style="width: 200px; display: block">
+<h2 style="margin: 22px 0 0; font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -0.02em; color: #0C4A35">Ollie's out. Flavour stays.</h2>
+<p style="margin: 14px 0 0; max-width: 26em; font-size: 19px">Swap onion and garlic for these. Same depth, no onion or garlic.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 22px; padding: 20px 0; border-bottom: 1px solid #DCE3DF"><img src="/_blob/ed8a5dc07c595421b8c31321bc03c677" alt="" style="width: 78px; height: 78px; flex: none"><div><h3 style="margin: 0; font-weight: 800; font-size: 25px; line-height: 1.15">Hing</h3><p style="margin: 4px 0 0">A pinch, fried in the oil first. Check the label for wheat.</p></div></div>
+<div style="display: flex; align-items: center; gap: 22px; padding: 20px 0; border-bottom: 1px solid #DCE3DF"><img src="/_blob/0874bc1998255b4994058904b8a0bae8" alt="" style="width: 78px; height: 78px; flex: none"><div><h3 style="margin: 0; font-weight: 800; font-size: 25px; line-height: 1.15">Garlic-infused oil</h3><p style="margin: 4px 0 0">All of the garlic, none of the bits.</p></div></div>
+<div style="display: flex; align-items: center; gap: 22px; padding: 20px 0"><img src="/_blob/63bf04b516d1f43a87d3cb4fa0674851" alt="" style="width: 78px; height: 78px; flex: none"><div><h3 style="margin: 0; font-weight: 800; font-size: 25px; line-height: 1.15">Spring onion greens</h3><p style="margin: 4px 0 0">Tops only. Leave the white part behind.</p></div></div>
+<a href="Learn.dc.html" style="display: inline-block; margin-top: 18px; font-weight: 700">See all the swaps</a>
+</div>
+</section>
+
+<section id="flora" style="background: #D7EBFA">
+<div style="max-width: 1160px; margin: 0 auto; padding: 80px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 44px 64px">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 78%; font-weight: 800; text-transform: uppercase; font-size: clamp(80px, 11vw, 150px); line-height: 0.9; color: #0C4A35; ">Hello.</h2>
+<div style="margin-top: 22px; display: flex; align-items: center; gap: 20px"><svg aria-hidden="true" viewBox="-48 -48 96 96" style="width: 96px; height: 96px; flex: none; display: block"><g stroke="#1A1512" stroke-width="6" stroke-linejoin="round"><path fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(60)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(120)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(180)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(240)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(300)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><circle r="9" fill="#fff"></circle></g></svg><p style="margin: 0; font-weight: 700; font-size: 23px; line-height: 1.3">I'm Flora. Tell me what you miss eating and I'll help you get it back.</p></div>
+<p style="margin: 20px 0 0; max-width: 32em">Free to ask, a few times a day.</p>
+<p style="margin: 16px 0 0; max-width: 32em; font-size: 16px">AI-powered. What you ask is shared with a third-party AI service. Food guidance, not medical advice.</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #fff; border-radius: 28px; padding: 26px">
+<p style="margin: 0 0 0 auto; width: fit-content; max-width: 82%; background: #F1F4F2; border-radius: 18px 18px 4px 18px; padding: 13px 17px">How do I start a curry without onion?</p>
+<p style="margin: 14px 0 0; max-width: 88%; background: #D7EBFA; border-radius: 18px 18px 18px 4px; padding: 13px 17px">Fry a pinch of hing and some cumin seeds in garlic-infused oil. Add ginger, then spring onion greens at the end. Want the full recipe?</p>
+<div style="margin-top: 22px; display: flex; gap: 8px; align-items: center; background: #F1F4F2; border-radius: 18px; padding: 7px 7px 7px 18px">
+<label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Ask Flora</label>
+<input id="ask" type="text" placeholder="Ask about food" style="flex: 1; min-width: 0; height: 46px; border: 0; background: none; font: 500 18px 'DM Sans', sans-serif; color: #14231C">
+<button type="button" style="border: 0; border-radius: 13px; background: #0C4A35; color: #fff; font: 700 16px 'DM Sans', sans-serif; height: 46px; padding: 0 20px; cursor: pointer">Ask</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" style="max-width: 1160px; margin: 0 auto; padding: 92px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; gap: 28px 64px">
+<h2 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 78%; font-weight: 800; text-transform: uppercase; font-size: clamp(46px, 6vw, 78px); line-height: 0.9; color: #0C4A35">Made by a gut that gets it</h2>
+<div><p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 30em">I'm Karan. I was diagnosed with ulcerative colitis at 19. It took 16 years for someone to hand me a leaflet about FODMAP. It assumed a Western plate, and had nothing to say about the food I actually cook.</p>
+<p style="margin: 14px 0 0; font-size: 21px; line-height: 1.5; max-width: 30em">Biomy is the resource I wish I'd had. I'm a product person, not a doctor.</p></div>
+</section>
+
+<section id="waitlist" style="background: #FFC2D1">
+<div style="max-width: 1160px; margin: 0 auto; padding: 84px 28px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px">
+<div style="flex: 1 1 440px; min-width: 0">
+<h2 style="margin: 0; font-family: Anybody, sans-serif; font-stretch: 78%; font-weight: 800; text-transform: uppercase; font-size: clamp(50px, 6.6vw, 84px); line-height: 0.9; text-wrap: balance; color: #0C4A35">Be first to the app</h2>
+<p style="margin: 20px 0 0; max-width: 27em; font-size: 20px">We're building it now. Add your name and we'll tell you the moment it's ready to try.</p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; background: #fff; border-radius: 28px; padding: 28px">
+<label for="email" style="font-weight: 700">Your email</label>
+<input id="email" type="email" placeholder="you@example.com" style="display: block; box-sizing: border-box; width: 100%; height: 56px; margin-top: 8px; border: 0; border-radius: 16px; background: #F1F4F2; padding: 0 18px; font: 500 18px 'DM Sans', sans-serif; color: #14231C">
+<button type="button" style="margin-top: 12px; width: 100%; height: 56px; border: 0; border-radius: 16px; background: #0C4A35; color: #fff; font: 700 18px 'DM Sans', sans-serif; cursor: pointer">Join the waitlist</button>
+<p style="margin: 14px 0 0; font-size: 16px">No spam. Unsubscribe any time. <a href="Privacy.dc.html">Privacy</a></p>
+</div>
+</div>
+</section>
+
+<footer style="background: #fff; border-top: 1px solid #DCE3DF">
+<div style="max-width: 1160px; margin: 0 auto; padding: 40px 28px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 60px; font-size: 16px">
+<p style="margin: 0; max-width: 32em; color: #4A5A52">Biomy is a wellness platform. It does not provide medical advice, diagnosis, or treatment. In an emergency, call 999 in the UK or 911 in the US.</p>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 600"><a href="#about" style="padding: 10px 0">About</a><a href="Privacy.dc.html" style="padding: 10px 0">Privacy</a><a href="Cookies.dc.html" style="padding: 10px 0">Cookie choices</a><a href="https://instagram.com/biomy.health" style="padding: 10px 0">Instagram</a><a href="mailto:hello@biomy.health" style="padding: 10px 0">hello@biomy.health</a></nav>
+</div>
+</footer>
+
+<!--flora--><div style="background: #D7EBFA; border-top: 1px solid #B9D8EE"><div style="max-width: 1160px; margin: 0 auto; min-height: 52px; padding: 8px 28px; display: flex; align-items: center; font-weight: 700; font-size: 20px; line-height: 1.2">Miss a dish? Tell me which one.</div></div><div style="position: sticky; bottom: 0; height: 0; z-index: 30"><div style="position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none"><dc-import name="FloraBar" prompt="Miss a dish? Tell me which one." hint-size="100%,70px"></dc-import></div></div><!--/flora--></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5950}}'>
+const PIC = {"chicken": "/_blob/10c28964eb070b49efdb019cd423eed6", "beef": "/_blob/f9f5416b058dfdc5ac83810b5f5a2509", "lamb": "/_blob/0e57512d628e70df54d3aa6ee86383d9", "fish": "/_blob/487a1652c58cbc2a1e1c3a909e59bf6e", "prawns": "/_blob/11e6782e985df0eedaa926380cb0ff34", "tofu": "/_blob/f2633d4dfa6955cc930d98c2e6d1b58f", "chickpeas": "/_blob/81d0aa65af7c9f344c454773365d6996", "lentils": "/_blob/013ad51186c7bb06d9b55f3f2286f71e", "rice": "/_blob/ca391592830fde9ccb4d516fc635c579", "noodles": "/_blob/658c0bfe7ecf8021d741cab1882bee2f", "quinoa": "/_blob/95c6fa5b662cbe4a74dd08f601dc1d76", "potatoes": "/_blob/af6e75b233e0fe2bebc7a4d561cdcdb1", "tortillas": "/_blob/b57a972b4a1fdf2e80cd3a4fd28833be", "carrots": "/_blob/f5a72cec99ef17e1e4b8929b3645d216", "spinach": "/_blob/8520b66da736d77103212e0f64c2ef74", "bokchoy": "/_blob/8520b66da736d77103212e0f64c2ef74", "cucumber": "/_blob/eca2e7898f0392329d2479a6fe2b1ac5", "broccoli": "/_blob/4de381394375ab9792587380f98fc1a9", "greenbeans": "/_blob/53d74a62aa04065ea0beb2b397e7e51f", "courgette": "/_blob/4a3a7c2b6b9159769da2a44bc3c2cf4e", "onion": "/_blob/f11828b0ac91a73d2502a2d245500646", "garlic": "/_blob/559b5f8a7f5a8ffc7ac04f7fc89531d5", "hing": "/_blob/ed8a5dc07c595421b8c31321bc03c677", "oil": "/_blob/0874bc1998255b4994058904b8a0bae8", "spring": "/_blob/63bf04b516d1f43a87d3cb4fa0674851", "milk": "/_blob/fc521f9c7f596964d44c17d8f2e565f2", "pork": "/_blob/44b0a7e226972b11039e3d0b9ad80af9", "turkey": "/_blob/31a3db17a55edc61839afbabaf927a9e", "duck": "/_blob/9e3064e3ed8d91d66842911b9323dbc0", "salmon": "/_blob/79948758950fc0895aaa095bc2b64740", "paneer": "/_blob/a671ee1117fac6b5d96810ae46566887", "edamame": "/_blob/34b46a1131c44ac7c446c1d6379740e3", "sweetpotato": "/_blob/26aff321a7276c10d92f7820d8b9a83f", "plantain": "/_blob/cb4d3198c7161ba80b822a47cb334a21", "polenta": "/_blob/87ce9d2aaf59d3f0a9e360307974ae74", "millet": "/_blob/1f61102e87d322235bd2f8bbde8c51e0", "yam": "/_blob/96c8caa1355f5a26caf750b5ace2ea89", "pasta": "/_blob/54d44f13d9de4527ca0e12d4c1518f7c", "aubergine": "/_blob/298d011360af3dfb2655bba9a7cdc915", "greenpepper": "/_blob/2af868aa514aaabe938254f45134f9ce", "okra": "/_blob/adf435eb8c251b2fe72bc3abd7a1a09b", "kale": "/_blob/cc3b410f5bcb76daea53df8d7b0da279", "cabbage": "/_blob/2750737748b0488eca1e1d9cefa7a285", "tomatoes": "/_blob/fda62540133108125636ae3dd5141e4e", "parsnips": "/_blob/af83fa64bec5f8a9f6f37ad4d1e2a0d4", "beansprouts": "/_blob/adce84b4889eeea27ec264dbffb6b300"};
+const DATA = {
+spice: [
+ { id:'tandoori', w:'Tandoori', pre:'Tandoori', p:'2 tsp paprika, 1 tsp cumin, 1 tsp ground coriander, ½ tsp turmeric, ½ tsp ground ginger, ¼ tsp chilli powder', f:'a squeeze of lemon', go:{ protein:['paneer','salmon','chicken','prawns','tofu','chickpeas'], grain:['rice','potatoes'], side:['okra','cucumber','spinach','greenbeans'] } },
+ { id:'raselhanout', w:'Ras el hanout', pre:'Ras el hanout', p:'1 tsp cumin, 1 tsp ground coriander, 1 tsp paprika, ½ tsp cinnamon, ½ tsp ground ginger, ½ tsp turmeric, a pinch of allspice', f:'a squeeze of lemon and fresh mint', go:{ protein:['duck','lamb','chicken','chickpeas','lentils'], grain:['quinoa','potatoes','rice'], side:['aubergine','carrots','courgette','spinach'] } },
+ { id:'taco', w:'Taco', pre:'Taco-spiced', p:'1 tsp cumin, 2 tsp smoked paprika, 1 tsp oregano, ¼ tsp chilli powder', f:'a squeeze of lime and fresh coriander', go:{ protein:['pork','turkey','beef','fish','prawns','tofu'], grain:['tortillas','rice'], side:['tomatoes','greenpepper','cucumber','carrots'] } },
+ { id:'fivespice', w:'Five-spice', pre:'Five-spice', p:'1 tsp five-spice made only from spices, 1 tsp ground ginger, 1 tbsp soy sauce (tamari if you avoid wheat)', f:'spring onion greens', go:{ protein:['duck','pork','edamame','beef','tofu','tempeh','chicken'], grain:['noodles','rice'], side:['beansprouts','bokchoy','broccoli','carrots'] } },
+ { id:'jerk', w:'Jerk', pre:'Jerk', p:'1 tsp allspice, 1 tsp dried thyme, ½ tsp cinnamon, ½ tsp black pepper, ¼ tsp cayenne, 1 tsp brown sugar', f:'a squeeze of lime and spring onion greens', go:{ protein:['pork','chicken','fish','tofu','prawns'], grain:['plantain','sweetpotato','rice','potatoes'], side:['kale','cabbage','cucumber','carrots'] } },
+ { id:'zaatar', w:'Za’atar', pre:'Za’atar', p:'2 tsp dried thyme, 1 tsp sumac, 1 tsp sesame seeds, ½ tsp cumin', f:'a squeeze of lemon', go:{ protein:['salmon','chicken','lamb','fish','chickpeas'], grain:['quinoa','potatoes'], side:['tomatoes','aubergine','cucumber','courgette','spinach'] } },
+ { id:'cajun', w:'Cajun', pre:'Cajun', p:'2 tsp smoked paprika, 1 tsp dried thyme, 1 tsp oregano, ½ tsp black pepper, ¼ tsp cayenne', f:'a squeeze of lemon', go:{ protein:['salmon','turkey','prawns','fish','chicken','tempeh'], grain:['polenta','sweetpotato','rice','potatoes'], side:['okra','greenbeans','courgette','broccoli'] } },
+ { id:'lemonherb', w:'Lemon & herb', pre:'Lemon and herb', p:'zest of 1 lemon, 1 tsp dried thyme, 1 tsp dried rosemary, ½ tsp black pepper', f:'the juice of the lemon', go:{ protein:['salmon','turkey','pork','fish','chicken','lamb','lentils'], grain:['pasta','polenta','potatoes','quinoa'], side:['parsnips','kale','greenbeans','broccoli','carrots'] } },
+ { id:'garam', w:'Garam masala', pre:'Garam masala', p:'1 tsp cumin, 1 tsp ground coriander, ½ tsp turmeric, ½ tsp cinnamon, ¼ tsp ground cardamom, ¼ tsp black pepper', f:'fresh coriander', go:{ protein:['paneer','chicken','lamb','chickpeas','lentils','salmon'], grain:['rice','potatoes','millet'], side:['okra','spinach','aubergine','tomatoes'] } },
+ { id:'jollof', w:'Jollof spice', pre:'Jollof-spiced', p:'2 tsp smoked paprika, 1 tsp dried thyme, ½ tsp ground ginger, ½ tsp white pepper, ¼ tsp cayenne', f:'a squeeze of lime', go:{ protein:['chicken','prawns','fish','turkey','tofu'], grain:['rice','plantain','yam'], side:['okra','greenpepper','tomatoes','kale'] } },
+ { id:'berbere', w:'Berbere', pre:'Berbere', p:'2 tsp paprika, ½ tsp cumin, ½ tsp ground coriander, ½ tsp ground ginger, ¼ tsp cinnamon, ¼ tsp ground cardamom, ¼ tsp cayenne', f:'a squeeze of lemon', go:{ protein:['lamb','beef','chicken','lentils'], grain:['millet','rice','potatoes'], side:['kale','cabbage','carrots'] } },
+ { id:'shawarma', w:'Shawarma', pre:'Shawarma', p:'1 tsp cumin, 1 tsp ground coriander, 1 tsp paprika, ½ tsp cinnamon, ½ tsp turmeric, ¼ tsp allspice', f:'a squeeze of lemon and fresh parsley', go:{ protein:['chicken','lamb','turkey','chickpeas'], grain:['rice','potatoes','quinoa'], side:['tomatoes','cucumber','cabbage','aubergine'] } },
+ { id:'periperi', w:'Peri-peri', pre:'Peri-peri', p:'2 tsp paprika, 1 tsp oregano, ½ tsp chilli flakes, ½ tsp black pepper, zest of 1 lemon', f:'the juice of the lemon', go:{ protein:['chicken','prawns','turkey','pork','salmon'], grain:['rice','sweetpotato','polenta'], side:['greenpepper','cabbage','broccoli'] } },
+ { id:'lemongrass', w:'Lemongrass', pre:'Lemongrass', p:'1 stalk of lemongrass, very finely chopped, 1 tsp grated ginger, zest of 1 lime, ¼ tsp chilli flakes, 1 tbsp soy sauce (tamari if you avoid wheat)', f:'the juice of the lime and fresh coriander', go:{ protein:['pork','prawns','chicken','fish','salmon','tofu'], grain:['noodles','rice'], side:['beansprouts','bokchoy','greenbeans','greenpepper'] } },
+ { id:'gochugaru', w:'Korean chilli', pre:'Korean chilli', p:'2 tsp gochugaru (Korean chilli flakes), 1 tbsp soy sauce (tamari if you avoid wheat), 1 tsp sesame oil, 1 tsp sugar, ½ tsp ground ginger', f:'sesame seeds and spring onion greens', go:{ protein:['beef','pork','tofu','salmon','edamame','duck'], grain:['rice','noodles'], side:['beansprouts','cucumber','spinach','cabbage'] } } ],
+protein: [
+ { id:'chicken', w:'Chicken', b:['Boneless chicken thighs','300g'], s:'Cook the chicken. Hot pan, the rest of the oil. Turn it now and then until browned and cooked through, with no pink left.' },
+ { id:'beef', w:'Beef', b:['Beef steak, in strips','300g'], s:'Sear the beef. Very hot pan, the rest of the oil, one layer. Leave it to brown before you turn it.' },
+ { id:'lamb', w:'Lamb', b:['Lamb leg steaks','300g'], s:'Sear the lamb. Hot pan, the rest of the oil. About 4 minutes a side, then let it rest and slice it.' },
+ { id:'fish', w:'Fish', b:['White fish fillets','2'], s:'Cook the fish. Medium-high heat, the rest of the oil. About 3 minutes a side, until it flakes easily.' },
+ { id:'prawns', w:'Prawns', b:['Raw peeled prawns','250g'], s:'Cook the prawns. Hot pan, the rest of the oil. Turn them once. They’re done when pink all the way through.' },
+ { id:'tofu', w:'Tofu', v:1, max:'140g', eq:'Half a 280g pack', b:['Firm tofu, in cubes','280g'], s:'Crisp the tofu. Pat it dry first. Medium-high heat, the rest of the oil. Turn it until every side is golden.' },
+ { id:'tempeh', w:'Tempeh', v:1, max:'100g', eq:'Half a pack', b:['Plain tempeh, sliced','200g'], s:'Brown the tempeh. Medium heat, the rest of the oil. About 4 minutes a side, until deep golden.' },
+ { id:'chickpeas', w:'Chickpeas', v:1, max:'44g', eq:'About one egg', b:['Tinned chickpeas, rinsed','88g'], s:'Crisp the chickpeas. Dry them well. Medium-high heat, the rest of the oil. Shake the pan until they crackle.' },
+ { id:'lentils', w:'Lentils', v:1, max:'44g', eq:'About one egg', b:['Tinned lentils, rinsed','88g'], s:'Warm the lentils. Medium heat, the rest of the oil and a splash of water. Stir until hot and glossy.' },
+ { id:'pork', w:'Pork', b:['Pork loin steaks','300g'], s:'Cook the pork. Medium-high heat, the rest of the oil. About 4 minutes a side, until the juices run clear. Rest it, then slice.' },
+ { id:'turkey', w:'Turkey', b:['Turkey breast steaks','300g'], s:'Cook the turkey. Medium-high heat, the rest of the oil. About 4 minutes a side, with no pink left in the middle.' },
+ { id:'duck', w:'Duck', b:['Duck breasts','2'], s:'Cook the duck. Skin down in a cold pan, medium heat, about 10 minutes until crisp. Turn it for 6 more, then let it rest.' },
+ { id:'salmon', w:'Salmon', b:['Salmon fillets','2'], s:'Cook the salmon. Medium-high heat, the rest of the oil, skin down first. About 4 minutes a side, until it flakes easily.' },
+ { id:'paneer', w:'Paneer', max:'40g', eq:'A bit more than a matchbox', b:['Paneer, in cubes','80g'], s:'Brown the paneer. Medium heat, the rest of the oil. Turn it until every side is golden.' },
+ { id:'edamame', w:'Edamame', v:1, max:'90g', eq:'One cupped handful', b:['Shelled edamame beans, defrosted','180g'], s:'Toss the edamame. Medium-high heat, the rest of the oil. About 4 minutes, until hot and starting to blister.' } ],
+grain: [
+ { id:'rice', w:'Rice', b:['Basmati rice','150g'], s:'Start the rice. Rinse it. 300ml water, bring to a boil, lid on, lowest heat. Then leave it 5 minutes off the heat.' },
+ { id:'noodles', w:'Noodles', n:'rice noodles', max:'150g', eq:'One fist, once cooked', b:['Dried rice noodles','120g'], s:'Soak the noodles. Cover with boiling water until just soft, as the packet says. Drain and rinse.' },
+ { id:'quinoa', w:'Quinoa', max:'140g', eq:'One fist, once cooked', b:['Quinoa','100g'], s:'Start the quinoa. Rinse it well. 200ml water, lid on, simmer. Then fluff it with a fork.' },
+ { id:'potatoes', w:'Potatoes', b:['Baby potatoes, halved','500g'], s:'Boil the potatoes. Cold salted water, bring to a boil, cook until a knife slides in. Drain.' },
+ { id:'tortillas', w:'Tortillas', n:'corn tortillas', max:'2', eq:'Two small corn ones', b:['Small corn tortillas','4'], s:'Warm the tortillas. Dry pan, 30 seconds a side. Wrap them in a clean cloth.' },
+ { id:'sweetpotato', w:'Sweet potato', n:'sweet potato', max:'75g', eq:'A third of a medium one', b:['Sweet potato, in chunks','150g'], s:'Boil the sweet potato. Salted water, bring to a boil, cook until a knife slides in. Drain.' },
+ { id:'plantain', w:'Plantain', b:['Plantain, peeled and sliced','1'], s:'Fry the plantain. Medium heat, a little extra oil. About 3 minutes a side, until golden and soft inside.' },
+ { id:'polenta', w:'Polenta', b:['Quick-cook polenta','100g'], s:'Stir the polenta. Whisk it into 500ml of simmering salted water. Keep stirring until thick, as the packet says.' },
+ { id:'millet', w:'Millet', max:'140g', eq:'One small fist, once cooked', b:['Millet','80g'], s:'Start the millet. Rinse it. 200ml water, lid on, simmer until the water has gone. Then fluff it with a fork.' },
+ { id:'yam', w:'Yam', max:'80g', eq:'One thick slice', b:['Yam, peeled, in chunks','160g'], s:'Boil the yam. Salted water, bring to a boil, cook until completely soft. Drain. Never eat it raw.' },
+ { id:'pasta', w:'Pasta', n:'pasta', b:['Corn or quinoa pasta','160g'], s:'Boil the pasta. Plenty of salted water, as the packet says. Keep a splash of the water, then drain.' } ],
+side: [
+ { id:'carrots', w:'Carrots', b:['Carrots, in batons','2'], s:'Cook the carrots. A splash of water, lid on, until just tender. Lid off to dry them out.' },
+ { id:'spinach', w:'Spinach', max:'80g', eq:'Two fists, raw', b:['Spinach','160g'], s:'Wilt the spinach. Straight into the hot pan with a pinch of salt. It’s ready when it collapses.' },
+ { id:'cucumber', w:'Cucumber', n:'cucumber salad', max:'75g', eq:'One tennis ball, chopped', b:['Cucumber, sliced','150g'], s:'Make the salad. Cucumber, a pinch of salt, a squeeze of lemon. Toss.' },
+ { id:'broccoli', w:'Broccoli', max:'80g', eq:'A tennis ball and a bit', b:['Broccoli florets','160g'], s:'Steam the broccoli. A splash of water, lid on, until bright green and still firm.' },
+ { id:'greenbeans', w:'Green beans', max:'80g', eq:'About 16 beans', b:['Green beans, trimmed','160g'], s:'Cook the beans. Boiling salted water until tender with a bite. Drain.' },
+ { id:'bokchoy', w:'Bok choy', max:'80g', eq:'One fist, chopped', b:['Bok choy, halved','160g'], s:'Sear the bok choy. Cut side down in the hot pan, then a splash of water and the lid on.' },
+ { id:'courgette', w:'Courgette', max:'60g', eq:'A third of a medium one', b:['Courgette, sliced','120g'], s:'Char the courgette. Hot dry pan, one layer, until marked on both sides.' },
+ { id:'aubergine', w:'Aubergine', max:'80g', eq:'A quarter of a medium one', b:['Aubergine, in cubes','160g'], s:'Fry the aubergine. Hot pan, a little extra oil. Turn it until soft and browned all over.' },
+ { id:'greenpepper', w:'Green pepper', n:'green pepper', max:'80g', eq:'Half a medium one', b:['Green pepper, sliced','1'], s:'Cook the pepper. Hot pan, until the edges catch and it still has some bite.' },
+ { id:'okra', w:'Okra', max:'75g', eq:'About 7 pods', b:['Okra, whole','150g'], s:'Fry the okra. Dry it well first. Hot pan, one layer, until browned and tender.' },
+ { id:'kale', w:'Kale', b:['Kale, stalks out, torn','100g'], s:'Cook the kale. A splash of water, lid on for 2 minutes. Lid off, then stir until tender.' },
+ { id:'cabbage', w:'Red cabbage', n:'red cabbage', max:'80g', eq:'One fist, shredded', b:['Red cabbage, shredded','160g'], s:'Cook the cabbage. Hot pan, a pinch of salt, and keep it moving. It should still have some crunch.' },
+ { id:'tomatoes', w:'Tomatoes', n:'tomato salad', max:'60g', eq:'Half a medium one', b:['Tomatoes, chopped','120g'], s:'Make the salad. Tomatoes, a pinch of salt, a few minutes to get juicy.' },
+ { id:'parsnips', w:'Parsnips', b:['Parsnips, in batons','2'], s:'Cook the parsnips. A splash of water, lid on, until just tender. Lid off, then let them brown.' },
+ { id:'beansprouts', w:'Beansprouts', b:['Beansprouts','150g'], s:'Cook the beansprouts. Very hot pan, 2 to 3 minutes, until steaming hot all the way through.' } ] };
+
+const KEYS = ['spice','protein','grain','side'];
+const NAME = { spice:'Seasoning', protein:'Protein', grain:'Carb', side:'Side' };
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+class Component extends DCLogic {
+  state = { at: { spice:'tandoori', protein:'prawns', grain:'potatoes', side:'greenbeans' }, have: {}, vegan: false, tip: '', cooking: false, step: 0 };
+  goCook(on) { clearInterval(this.timer); this.setState({ cooking: on, step: 0 }); try { window.scrollTo(0, 0); } catch (e) {} }
+  componentWillUnmount() { clearInterval(this.timer); }
+  list(k) { return k === 'protein' && this.state.vegan ? DATA[k].filter((x) => x.v) : DATA[k]; }
+  get(k) { return DATA[k].find((x) => x.id === this.state.at[k]); }
+  move(k, d) { clearInterval(this.timer); const l = this.list(k); const i = l.findIndex((x) => x.id === this.state.at[k]); this.setState({ tip: '', at: { ...this.state.at, [k]: l[(i + d + l.length) % l.length].id } }); }
+  toggle(k, id) {
+    clearInterval(this.timer);
+    const on = !this.state.have[id];
+    this.setState({ tip: '', have: { ...this.state.have, [id]: on }, at: on ? { ...this.state.at, [k]: id } : this.state.at });
+  }
+  setVegan() {
+    clearInterval(this.timer);
+    const vegan = !this.state.vegan; const at = { ...this.state.at }; const have = { ...this.state.have };
+    if (vegan) { DATA.protein.forEach((x) => { if (!x.v) have[x.id] = false; }); if (!this.get('protein').v) at.protein = 'tofu'; }
+    this.setState({ vegan, at, have, tip: '' });
+  }
+  mix() {
+    const own = (k) => this.list(k).filter((x) => this.state.have[x.id]).map((x) => x.id);
+    const pool = (k) => (own(k).length ? own(k) : this.list(k).map((x) => x.id));
+    const P = pool('protein');
+    const spices = DATA.spice.filter((s) => s.id !== this.state.at.spice && s.go.protein.some((p) => P.includes(p)));
+    const sp = pickOne(spices.length ? spices : DATA.spice);
+    const fit = (k) => { const good = pool(k).filter((x) => sp.go[k].includes(x)); return pickOne(good.length ? good : pool(k)); };
+    return { spice: sp.id, protein: fit('protein'), grain: fit('grain'), side: fit('side') };
+  }
+  shuffle() {
+    clearInterval(this.timer);
+    const end = this.mix();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ at: end, tip: '' }); return; }
+    let n = 0;
+    this.timer = setInterval(() => {
+      n += 1; const at = {};
+      KEYS.forEach((k, i) => { at[k] = n >= 5 + i * 3 ? end[k] : pickOne(this.list(k)).id; });
+      this.setState({ at, tip: '' });
+      if (n >= 14) clearInterval(this.timer);
+    }, 85);
+  }
+  renderVals() {
+    const bands = KEYS.map((k, i) => {
+      const x = this.get(k); const n = x.w.length; const pink = i % 2 === 0;
+      const st = n <= 6 ? 90 : n <= 10 ? 84 : 72;
+      return { k, label: NAME[k], w: x.w, bg: pink ? '#FFC2D1' : '#FFD84D', ink: pink ? '#B3200C' : '#0C4A35',
+        stretch: st + '%', size: 'min(166px, ' + (n <= 10 ? 13 : 11) + 'vw)', max: x.max || '', isMax: !!x.max, isFree: k !== 'spice' && !x.max,
+        tipOn: this.state.tip === k, eq: x.eq || '', tipLabel: (x.max || '') + ' each at most. No scales? See what that looks like',
+        down: (e) => { this.x0 = e.clientX; }, up: (e) => { const d = e.clientX - (this.x0 ?? e.clientX); this.x0 = null; if (Math.abs(d) > 45) this.move(k, d < 0 ? 1 : -1); },
+        prev: () => this.move(k, -1), next: () => this.move(k, 1), prevL: 'Previous ' + NAME[k].toLowerCase(), nextL: 'Next ' + NAME[k].toLowerCase(),
+        tip: () => this.setState({ tip: this.state.tip === k ? '' : k }) };
+    });
+    const shelf = ['protein','grain','side'].map((k) => ({ label: NAME[k], items: this.list(k).map((x) => { const on = !!this.state.have[x.id]; return { w: x.w, src: PIC[x.id] || PIC.tofu, on, bg: on ? '#0C4A35' : '#ffffff', ink: on ? '#ffffff' : '#14231C', tap: () => this.toggle(k, x.id) }; }) }));
+    const S = this.get('spice'), P = this.get('protein'), G = this.get('grain'), D = this.get('side');
+    const nm = (x) => x.n || x.w.toLowerCase();
+    const st = (t) => { const i = t.indexOf('. '); return { t: t.slice(0, i), s: t.slice(i + 2) }; };
+    const grainLast = G.id === 'tortillas';
+    const steps = [...(grainLast ? [] : [st(G.s)]), { t: 'Mix the spice', s: S.w + ' spices, ½ tsp salt and 1 tbsp of the garlic oil. Coat the ' + nm(P) + ' in it.' }, st(P.s), st(D.s), ...(grainLast ? [st(G.s)] : []), { t: 'Serve', s: 'Pile it all up. Finish with ' + S.f + '.' }].map((x, i) => ({ ...x, n: i + 1 }));
+    const buy = [P, G, D].map((x) => ({ name: x.b[0], amount: x.b[1], src: PIC[x.id] || PIC.tofu, weigh: x.max ? 'Keep it to ' + x.max + ' each' + (['noodles','quinoa','millet'].includes(x.id) ? ', cooked' : '') : '', hasWeigh: !!x.max }));
+    buy.push({ name: 'Garlic oil', amount: '2 tbsp', src: PIC.oil, weigh: 'Instead of garlic', hasWeigh: true });
+    const n = this.state.step, cur = steps[n] || steps[0], nxt = steps[n + 1];
+    const used = [P, G, D].filter((x) => cur.s && x.s.startsWith(cur.t)).map((x) => ({ a: x.b[1], n: x.b[0].toLowerCase(), src: PIC[x.id] || PIC.tofu }));
+    if (cur.t === 'Mix the spice') used.push({ a: '1 tbsp', n: 'garlic oil', src: PIC.oil });
+    const kit = { cooking: this.state.cooking, notCooking: !this.state.cooking, startCook: () => this.goCook(true), full: () => this.goCook(false), pct: Math.round(((n + 1) / steps.length) * 100) + '%', stepN: 'Step ' + (n + 1) + ' of ' + steps.length, sT: cur.t, sX: cur.s + (cur.t === 'Mix the spice' ? ' That’s ' + S.p + '.' : ''), hasSNote: false, sNote: '', sNoteT: '', uses: used, hasTimer: false, timer: () => {}, timerL: '', timerBg: '#F1F4F2', hasPrev: n > 0, prev: () => this.setState({ step: n - 1 }), next: () => (nxt ? this.setState({ step: n + 1 }) : this.goCook(false)), nextL: nxt ? 'Next: ' + nxt.t.toLowerCase() : 'Dinner’s ready' };
+    return { ...kit, bands, shelf, steps, buy, spices: S.p, title: S.pre + ' ' + nm(P) + ' with ' + nm(G) + ' and ' + nm(D), shuffle: () => this.shuffle(), vegan: this.state.vegan, veganTap: () => this.setVegan(), vBg: this.state.vegan ? '#0C4A35' : 'transparent', vInk: this.state.vegan ? '#ffffff' : '#14231C' };
+  }
+}
+</script>
+</body>
+</html>
