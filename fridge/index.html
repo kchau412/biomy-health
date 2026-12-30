@@ -135,7 +135,7 @@
 <div style="margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px"><button type="button" style="border: 0; border-radius: 16px; height: 56px; padding: 0 28px; background: #0C4A35; color: #fff; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">Surprise me</button><span aria-live="polite" style="font-weight: 600">Nothing picked yet</span></div>
 </div>
 </section>
-<section aria-label="Your meal">
+<section class="yours" aria-label="Your meal">
 
 <div style="background: #FFC2D1; color: #B3200C; touch-action: pan-y; user-select: none; cursor: grab">
 <div style="max-width: 1160px; margin: 0 auto; padding: 12px 28px 10px">
@@ -192,6 +192,7 @@
 <div style="display: flex; gap: 12px"><button type="button" style="height: 58px; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border: 0; border-radius: 16px; background: #FFC2D1; color: #0C4A35; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">Mix again</button><a href="#cook" style="height: 58px; box-sizing: border-box; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border-radius: 16px; background: #fff; color: #0C4A35; font-weight: 700; font-size: 19px; display: grid; place-items: center; text-decoration: none">Cook this</a></div>
 </div></div>
 <section id="cook" style="max-width: 1160px; margin: 0 auto; padding: 64px 28px 72px; display: flex; flex-wrap: wrap; gap: 48px 64px">
+
 <div style="flex: 1 1 380px; min-width: 0">
 <h2 style="margin: 0 0 10px; font-weight: 800; font-size: 32px; color: #0C4A35">Get this, for two</h2>
 <div style="display: flex; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid #DCE3DF"><img src="../assets/art/prawns.svg" alt="" style="width: 52px; height: 52px"><span style="flex: 1; font-weight: 700">Raw peeled prawns</span><span style="font-weight: 800">250g</span></div><div style="display: flex; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid #DCE3DF"><img src="../assets/art/potato.svg" alt="" style="width: 52px; height: 52px"><span style="flex: 1; font-weight: 700">Baby potatoes, halved</span><span style="font-weight: 800">500g</span></div><div style="display: flex; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid #DCE3DF"><img src="../assets/art/greenbeans.svg" alt="" style="width: 52px; height: 52px"><span style="flex: 1; font-weight: 700">Green beans, trimmed<span style="display: block; font-weight: 500; font-size: 16px; color: #4A5A52">Keep it to 80g each</span></span><span style="font-weight: 800">160g</span></div><div style="display: flex; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid #DCE3DF"><img src="../assets/art/oil.svg" alt="" style="width: 52px; height: 52px"><span style="flex: 1; font-weight: 700">Garlic oil<span style="display: block; font-weight: 500; font-size: 16px; color: #4A5A52">Instead of garlic</span></span><span style="font-weight: 800">2 tbsp</span></div>
@@ -238,7 +239,7 @@
 <div style="margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px"><button type="button" onClick="{{ shuffle }}" style="border: 0; border-radius: 16px; height: 56px; padding: 0 28px; background: #0C4A35; color: #fff; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">{{ mixL }}</button><span aria-live="polite" style="font-weight: 600">{{ gotL }}</span></div>
 </div>
 </section>
-<section aria-label="{{ yours }}">
+<section class="yours" aria-label="{{ yours }}">
 <sc-for list="{{ bands }}" as="b">
 <div onPointerDown="{{ b.down }}" onPointerUp="{{ b.up }}" style="background: {{ b.bg }}; color: {{ b.ink }}; touch-action: pan-y; user-select: none; cursor: grab">
 <div style="max-width: 1160px; margin: 0 auto; padding: 12px 28px 10px">
@@ -259,6 +260,7 @@
 <div style="display: flex; gap: 12px"><button type="button" onClick="{{ shuffle }}" style="height: 58px; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border: 0; border-radius: 16px; background: #FFC2D1; color: #0C4A35; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">Mix again</button><a href="#cook" style="height: 58px; box-sizing: border-box; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border-radius: 16px; background: #fff; color: #0C4A35; font-weight: 700; font-size: 19px; display: grid; place-items: center; text-decoration: none">Cook this</a></div>
 </div></div>
 <section id="cook" style="max-width: 1160px; margin: 0 auto; padding: 64px 28px 72px; display: flex; flex-wrap: wrap; gap: 48px 64px">
+<sc-if value="{{ hasClassic }}"><a class="link-card" href="{{ classicHref }}" data-track="mix_to_recipe" data-k="recipe" data-v="{{ classicId }}"><img src="{{ classicSrc }}" alt=""><span><b>Prefer the classic?</b> See our {{ classicT }} recipe</span></a></sc-if>
 <div style="flex: 1 1 380px; min-width: 0">
 <h2 style="margin: 0 0 10px; font-weight: 800; font-size: 32px; color: #0C4A35">Get this, for two</h2>
 <sc-for list="{{ buy }}" as="x"><div style="display: flex; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid #DCE3DF"><img src="{{ x.src }}" alt="" style="width: 52px; height: 52px"><span style="flex: 1; font-weight: 700">{{ x.name }}<sc-if value="{{ x.hasWeigh }}"><span style="display: block; font-weight: 500; font-size: 16px; color: #4A5A52">{{ x.weigh }}</span></sc-if></span><span style="font-weight: 800">{{ x.amount }}</span></div></sc-for>
@@ -408,6 +410,16 @@ side: [
  { id:'courgetteb', pic:'courgette', k:'sv', w:'Courgette', max:'60g', eq:'A third of a medium one', b:['Courgette, grated','120g'], s:'Cook the courgette. Into the spices, medium-high heat, about 4 minutes, until soft.' },
  { id:'pepperb', pic:'greenpepper', k:'sv', w:'Green pepper', max:'80g', eq:'Half a medium one', b:['Green pepper, sliced thinly','1'], s:'Cook the pepper. Into the spices, medium-high heat, about 6 minutes, until soft.' },
  { id:'kaleb', pic:'kale', k:'sv', w:'Kale', b:['Kale, stalks out, torn','100g'], s:'Cook the kale. Into the spices with a splash of water, lid on for 3 minutes. Then stir until tender.' } ] };
+/* When a mix is close to one of our own recipes. First match wins. v: has no meat, fish, egg or dairy. */
+const CLASSICS = [
+ { r:'chicken-tikka-masala', spice:'tandoori', protein:'chicken', form:'stew' }, { r:'butter-chicken', spice:'garam', protein:'chicken', form:'stew' },
+ { r:'tandoori-chicken', spice:'tandoori', protein:'chicken', form:'plate' }, { r:'biryani', spice:'garam', protein:'chicken', grain:'rice', form:'plate' },
+ { r:'tarka-dal', spice:'garam', protein:'lentils', v:1 }, { r:'jollof', spice:'jollof', grain:'rice', form:'plate', v:1 }, { r:'beef-tacos', spice:'taco', protein:'beef', grain:'tortillas', form:'plate' },
+ { r:'beef-and-broccoli', spice:'fivespice', protein:'beef', side:'broccoli', form:'plate' }, { r:'szechuan-beef', spice:'fivespice', protein:'beef', grain:'rice', form:'plate' },
+ { r:'mapo-tofu', spice:'fivespice', protein:'tofu', grain:'rice' }, { r:'dan-dan-noodles', spice:'fivespice', protein:'pork', grain:'noodles', form:'plate' },
+ { r:'kung-pao-chicken', spice:'fivespice', protein:'chicken', side:'greenpepper', form:'plate' }, { r:'ginger-scallion-chicken', spice:'fivespice', protein:'chicken', grain:'rice', form:'plate' },
+ { r:'lemon-herb-roast-chicken', spice:'lemonherb', protein:'chicken', grain:'potatoes', form:'plate' } ];
+const classic = (at, form, vegan) => CLASSICS.find((c) => (!c.form || c.form === form) && (!vegan || c.v) && KEYS.every((k) => !c[k] || c[k] === at[k]));
 const BKEYS = ['spice','grain','protein','side'];
 const total = (d) => ['sw', 'sv', undefined].reduce((n, k) => n + KEYS.reduce((m, q) => m * d[q].filter((x) => x.k === k).length, 1), 0);
 /* the steps for a breakfast: porridge, or one pan and something to put it on */
@@ -571,9 +583,10 @@ class Component extends DCLogic {
     const kit = { cooking: this.state.cooking, notCooking: !this.state.cooking, startCook: () => this.goCook(true), full: () => this.goCook(false), pct: Math.round(((n + 1) / steps.length) * 100) + '%', stepN: 'Step ' + (n + 1) + ' of ' + steps.length, sT: cur.t, sX: cur.s + (spiceStep ? ' That’s ' + S.p + '.' : '') + (cur.dress ? ' It’s ' + dress.d + '.' : ''), hasSNote: false, sNote: '', sNoteT: '', uses: used, hasTimer: false, timer: () => {}, timerL: '', timerBg: '#F1F4F2', hasPrev: n > 0, prev: () => this.setState({ step: n - 1 }), next: () => (nxt ? this.setState({ step: n + 1 }) : this.goCook(false)), nextL: nxt ? 'Next: ' + nxt.t.toLowerCase() : (brek ? 'Breakfast’s ready' : 'Food’s ready') };
     const ideas = total(this.data()), step = ideas > 10000 ? 1000 : 100;
     const mixed = brek && ['sw', 'sv'].every((q) => ['grain', 'protein', 'side'].some((k) => this.all(k).some((x) => x.k === q && this.state.have[x.id])));
+    const near = brek ? null : classic(this.state.at, form, this.state.vegan), own = near && (window.RECIPES || {})[near.r];
     const got = Object.values(this.state.have).filter(Boolean).length;
     return { ...kit, mixL: got ? (brek ? 'Mix my breakfast' : 'Mix my meal') : 'Surprise me', gotL: got ? got + ' picked' + (mixed ? '. Sweet and savoury stay apart.' : '') : 'Nothing picked yet',
-      isMeal: !brek, dressing: dress ? dress.d : '', hasDress: !!dress, yours: brek ? 'Your breakfast' : 'Your meal', ideasL: 'More than ' + (Math.floor(ideas / step) * step).toLocaleString('en-GB') + (brek ? ' breakfast ideas' : ' meal ideas'),
+      isMeal: !brek, hasClassic: !!own, classicT: own ? own.t : '', classicHref: own ? own.href : '', classicSrc: own ? own.src : '', classicId: own ? own.id : '', dressing: dress ? dress.d : '', hasDress: !!dress, yours: brek ? 'Your breakfast' : 'Your meal', ideasL: 'More than ' + (Math.floor(ideas / step) * step).toLocaleString('en-GB') + (brek ? ' breakfast ideas' : ' meal ideas'),
       subL: brek ? "Sweet or savoury. Tap everything you've got and I'll make a breakfast from it." : DATA.spice.length + ' seasonings, ' + DATA.protein.length + ' proteins, ' + DATA.grain.length + ' carbs, ' + DATA.side.length + " sides. Tap everything you've got and I'll make a meal from it.",
       modes: [['meal', 'Lunch or dinner'], ['breakfast', 'Breakfast']].map(([m, w]) => { const on = m === this.state.mode; return { w, on, bg: on ? '#0C4A35' : 'transparent', ink: on ? '#ffffff' : '#0C4A35', tap: () => this.setMode(m) }; }), bands, shelf, steps, buy, spices: S.p, title: brek ? (sweet ? S.pre + ' ' + G.n + ' with ' + P.n + ' and ' + nm(D) : S.pre + ' ' + P.n + ' with ' + G.n + ' and ' + nm(D)) : pot ? S.pre + ' ' + POT[P.id].n + ' ' + form + ' with ' + nm(G) + ' and ' + D.w.toLowerCase() : S.pre + ' ' + nm(P) + ' with ' + nm(G) + ' and ' + nm(D),
       forms: ['plate','soup','stew'].map((f) => { const on = f === form; return { w: f[0].toUpperCase() + f.slice(1), on, bg: on ? '#FFD84D' : 'transparent', ink: on ? '#0C4A35' : '#ffffff', line: on ? '#FFD84D' : '#ffffff', tap: () => { this.setState({ form: f }); if (window.track) window.track('make_it', { style: f }); } }; }), shuffle: () => this.shuffle(), vegan: this.state.vegan, veganTap: () => this.setVegan(), vBg: this.state.vegan ? '#0C4A35' : 'transparent', vInk: this.state.vegan ? '#ffffff' : '#14231C' };
@@ -581,10 +594,13 @@ class Component extends DCLogic {
 }
 
 class Page extends Component {
-  constructor() { super(); const h = location.hash.slice(1).split('-'); if (h.length === 4 && KEYS.every((k, i) => DATA[k].some((x) => x.id === h[i]))) this.state.at = Object.fromEntries(KEYS.map((k, i) => [k, h[i]])); }
+  constructor() { super(); const h = location.hash.slice(1).split('-'); if (['soup', 'stew'].includes(h[4])) this.state.form = h.pop(); if (h.length === 4 && KEYS.every((k, i) => DATA[k].some((x) => x.id === h[i]))) { this.linked = true; this.state.at = Object.fromEntries(KEYS.map((k, i) => [k, h[i]])); } }
   goCook(on) { super.goCook(on); document.body.classList.toggle('cooking', on); track(on ? 'cook_start' : 'cook_finish', { recipe: 'fridge-mix' }); }
 }
-mountPage(new Page());
+window.RECIPES = {"rajma": {"id": "rajma", "t": "Rajma", "src": "../assets/art/bowl-rajma.svg", "href": "../recipes/rajma/"}, "jollof": {"id": "jollof", "t": "Jollof", "src": "../assets/art/bowl-jollof.svg", "href": "../recipes/jollof/"}, "biryani": {"id": "biryani", "t": "Biryani", "src": "../assets/art/bowl-biryani.svg", "href": "../recipes/biryani/"}, "ginger-scallion-chicken": {"id": "ginger-scallion-chicken", "t": "ginger scallion chicken", "src": "../assets/art/bowl-plain.svg", "href": "../recipes/ginger-scallion-chicken/"}, "chicken-tikka-masala": {"id": "chicken-tikka-masala", "t": "chicken tikka masala", "src": "../assets/art/bowl-plain.svg", "href": "../recipes/chicken-tikka-masala/"}, "butter-chicken": {"id": "butter-chicken", "t": "butter chicken", "src": "../assets/art/bowl-butter.svg", "href": "../recipes/butter-chicken/"}, "tandoori-chicken": {"id": "tandoori-chicken", "t": "tandoori chicken", "src": "../assets/art/bowl-tandoori.svg", "href": "../recipes/tandoori-chicken/"}, "tarka-dal": {"id": "tarka-dal", "t": "tarka dal", "src": "../assets/art/bowl-dal.svg", "href": "../recipes/tarka-dal/"}, "jeera-aloo": {"id": "jeera-aloo", "t": "jeera aloo with green beans", "src": "../assets/art/bowl-aloo.svg", "href": "../recipes/jeera-aloo/"}, "beef-tacos": {"id": "beef-tacos", "t": "beef tacos", "src": "../assets/art/bowl-tacos.svg", "href": "../recipes/beef-tacos/"}, "kung-pao-chicken": {"id": "kung-pao-chicken", "t": "kung pao chicken", "src": "../assets/art/bowl-kungpao.svg", "href": "../recipes/kung-pao-chicken/"}, "mapo-tofu": {"id": "mapo-tofu", "t": "mapo tofu", "src": "../assets/art/bowl-mapo.svg", "href": "../recipes/mapo-tofu/"}, "beef-and-broccoli": {"id": "beef-and-broccoli", "t": "beef and broccoli", "src": "../assets/art/bowl-broccoli.svg", "href": "../recipes/beef-and-broccoli/"}, "szechuan-beef": {"id": "szechuan-beef", "t": "szechuan beef", "src": "../assets/art/bowl-szechuan.svg", "href": "../recipes/szechuan-beef/"}, "dan-dan-noodles": {"id": "dan-dan-noodles", "t": "dan dan noodles", "src": "../assets/art/bowl-dandan.svg", "href": "../recipes/dan-dan-noodles/"}, "lemon-chicken": {"id": "lemon-chicken", "t": "lemon chicken", "src": "../assets/art/bowl-lemon.svg", "href": "../recipes/lemon-chicken/"}, "egg-drop-soup": {"id": "egg-drop-soup", "t": "egg drop soup", "src": "../assets/art/bowl-eggdrop.svg", "href": "../recipes/egg-drop-soup/"}, "lemon-herb-roast-chicken": {"id": "lemon-herb-roast-chicken", "t": "lemon herb roast chicken", "src": "../assets/art/bowl-plain.svg", "href": "../recipes/lemon-herb-roast-chicken/"}};
+const page = mountPage(new Page());
+/* came from a link to one dish: start at the dish, not the ingredient list */
+if (page.linked) requestAnimationFrame(() => document.querySelector('.yours').scrollIntoView());
 </script>
 </body>
 </html>

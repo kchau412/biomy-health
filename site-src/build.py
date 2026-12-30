@@ -181,10 +181,14 @@ t=callout(t,f"{COUNT['spice']} seasonings, {COUNT['protein']} proteins, {COUNT['
 t=one(t,f'More than {IDEAS} meal ideas','{{ ideasL }}'); _a=t.index(f"{COUNT['spice']} seasonings, "); t=t[:_a]+'{{ subL }}'+t[t.index('</p>',_a):]
 j+='''
 class Page extends Component {
-  constructor() { super(); const h = location.hash.slice(1).split('-'); if (h.length === 4 && KEYS.every((k, i) => DATA[k].some((x) => x.id === h[i]))) this.state.at = Object.fromEntries(KEYS.map((k, i) => [k, h[i]])); }
+  constructor() { super(); const h = location.hash.slice(1).split('-'); if (['soup', 'stew'].includes(h[4])) this.state.form = h.pop(); if (h.length === 4 && KEYS.every((k, i) => DATA[k].some((x) => x.id === h[i]))) { this.linked = true; this.state.at = Object.fromEntries(KEYS.map((k, i) => [k, h[i]])); } }
   goCook(on) { super.goCook(on); document.body.classList.toggle('cooking', on); track(on ? 'cook_start' : 'cook_finish', { recipe: 'fridge-mix' }); }
 }
-mountPage(new Page());'''
+window.RECIPES = '''+json.dumps({r['id']:{'id':r['id'],'t':r['title'] if r['title'] in('Rajma','Jollof','Biryani') else r['title'][0].lower()+r['title'][1:],'src':'/_blob/'+next(k for k,v in ids.items() if v=='bowl-'+r['b']+'.svg'),'href':'../recipes/'+r['id']+'/'+IDX} for r in K['REC'] if not r.get('link')})+''';
+const page = mountPage(new Page());
+/* came from a link to one dish: start at the dish, not the ingredient list */
+if (page.linked) requestAnimationFrame(() => document.querySelector('.yours').scrollIntoView());'''
+t=one(t,'<section aria-label="{{ yours }}"','<section class="yours" aria-label="{{ yours }}"')
 pages.append(Page('fridge/',"What's in my fridge? | Biomy",f'More than {IDEAS} low-FODMAP meal ideas. Tap what you have and get a meal for two, with amounts and steps.',t,j,nav='fridge/',prompt="Got something that's not on the list?"))
 
 # ---- Kitchen: recipes, one page per recipe, and the taste question
@@ -216,10 +220,21 @@ pages.append(Page('recipes/','Low-FODMAP recipes | Biomy','Butter chicken, jollo
 taste=tag(section('isTaste'),'{{ title }}','h1','h2')
 taste=one(taste,'Oh, good one.','<span class="yes-dish">Oh, good one.</span><span class="no-dish">Or start with a dish</span>')
 pages.append(Page('flora/','Ask Flora | Biomy','Tell Flora which dish you miss and what you want to taste. Get it back low-FODMAP.',taste,kitchen('taste',dict(base,view='taste')),nav='flora/',prompt="Tell me what you miss, what's in your kitchen, or what needs swapping. I'll help you keep the flavour."))
+MIXES={'rajma':'garam-chickpeas-rice-tomatoes','jollof':'jollof-prawns-rice-okra','biryani':'garam-lamb-rice-aubergine','ginger-scallion-chicken':'fivespice-tofu-rice-bokchoy','chicken-tikka-masala':'tandoori-paneer-rice-spinach-stew','butter-chicken':'garam-paneer-rice-spinach-stew','tandoori-chicken':'tandoori-salmon-rice-cucumber','tarka-dal':'garam-lentils-millet-spinach-soup','jeera-aloo':'garam-paneer-potatoes-okra','beef-tacos':'taco-prawns-tortillas-tomatoes','kung-pao-chicken':'fivespice-duck-rice-greenpepper','mapo-tofu':'fivespice-pork-rice-bokchoy','beef-and-broccoli':'fivespice-tempeh-rice-broccoli','szechuan-beef':'fivespice-pork-rice-carrots','dan-dan-noodles':'fivespice-beef-noodles-beansprouts','lemon-chicken':'lemonherb-fish-potatoes-greenbeans','egg-drop-soup':'fivespice-chicken-noodles-bokchoy-soup','lemon-herb-roast-chicken':'lemonherb-salmon-potatoes-parsnips'}
+def mixname(m):
+    """what the fridge page will call this mix"""
+    p=m.split('-'); form=p.pop() if p[-1] in('soup','stew') else ''; o=[]
+    for k,i in zip(_ks,p):
+        x=re.search(r"\{ id:'"+i+r"', w:'([^']+)'(?:, (?:pre|n):'([^']+)')?",_d[_at[_ks.index(k)]:_at[_ks.index(k)+1]]); assert x,(m,i); o.append(x[2] or x[1].lower())
+    if form: pot={'chickpeas':'chickpea','lentils':'lentil','prawns':'prawn'}; x=re.search(r"\{ id:'"+p[3]+r"', w:'([^']+)'",_d[_at[3]:]); return f"{o[0]} {pot.get(o[1],o[1])} {form} with {o[2]} and {x[1].lower()}"
+    return f'{o[0]} {o[1]} with {o[2]} and {o[3]}'
+def withmix(t,rid):
+    m=MIXES[rid]; k=t.index('Early version. No dietitian'); e=t.index('</div>',k)+6
+    return t[:e]+f'<a class="link-card" style="margin-top: 26px" href="{{{{url:fridge/#{m}}}}}" data-track="recipe_to_mix" data-k="recipe" data-v="{rid}"><img src="/_blob/3d8dad2c3ba4572cd41eb2b665bf4b1a" alt=""><span><b>Got something else in the fridge?</b> Mix it. Start with {mixname(m)}, then change anything</span></a>'+t[e:]
 rec=section('isRec')+section('isCook')+section('isDone')
 for r in K['REC']:
     if r.get('link'): continue
-    p=Page(f"recipes/{r['id']}/",f"Low-FODMAP {r['title'][0].lower()+r['title'][1:] if r['title'] not in ('Rajma','Jollof','Biryani') else r['title'].lower()} recipe | Biomy",f"{r['title']} made low-FODMAP, without onion or garlic. {r['cuisine']}, {r['minutes']} minutes, with step-by-step cooking.",rec,kitchen('recipe',dict(base,view='recipe',id=r['id']))+f"track('recipe_view', {{ recipe: '{r['id']}' }}); if (page.state.view === 'cook') document.body.classList.add('cooking');",nav='recipes/',prompt='Missing an ingredient?')
+    p=Page(f"recipes/{r['id']}/",f"Low-FODMAP {r['title'][0].lower()+r['title'][1:] if r['title'] not in ('Rajma','Jollof','Biryani') else r['title'].lower()} recipe | Biomy",f"{r['title']} made low-FODMAP, without onion or garlic. {r['cuisine']}, {r['minutes']} minutes, with step-by-step cooking.",withmix(rec,r['id']),kitchen('recipe',dict(base,view='recipe',id=r['id']))+f"track('recipe_view', {{ recipe: '{r['id']}' }}); if (page.state.view === 'cook') document.body.classList.add('cooking');",nav='recipes/',prompt='Missing an ingredient?')
     pages.append(p)
 
 # ---- What can I eat?
