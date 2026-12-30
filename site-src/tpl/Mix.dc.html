@@ -75,8 +75,9 @@ input::placeholder{color:#55655D;opacity:1}
 </sc-for>
 </section>
 <div style="background: #0C4A35; color: #fff"><div style="max-width: 1160px; margin: 0 auto; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px">
-<p aria-live="polite" style="margin: 0; flex: 1 1 440px; min-width: 0; font-weight: 800; font-size: 25px; line-height: 1.2">{{ title }}</p>
-<div style="display: flex; gap: 12px"><button type="button" onClick="{{ shuffle }}" style="height: 58px; padding: 0 30px; border: 0; border-radius: 16px; background: #FFC2D1; color: #0C4A35; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">Mix again</button><a href="#cook" style="height: 58px; box-sizing: border-box; padding: 0 30px; border-radius: 16px; background: #fff; color: #0C4A35; font-weight: 700; font-size: 19px; display: grid; place-items: center; text-decoration: none">Cook this</a></div>
+<div style="flex: 1 1 440px; min-width: 0"><p aria-live="polite" style="margin: 0; font-weight: 800; font-size: 25px; line-height: 1.2">{{ title }}</p>
+<div role="group" aria-label="Make it a plate, a soup or a stew" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px"><span style="font-weight: 700; font-size: 18px; margin-right: 6px">Make it a</span><span style="display: flex; gap: 8px"><sc-for list="{{ forms }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.tap }}" aria-pressed="{{ f.on }}" style="height: 48px; padding: 0 clamp(12px, 4.4vw, 20px); border: 2px solid {{ f.line }}; border-radius: 14px; background: {{ f.bg }}; color: {{ f.ink }}; font: 700 18px 'DM Sans', sans-serif; cursor: pointer">{{ f.w }}</button></sc-for></span></div></div>
+<div style="display: flex; gap: 12px"><button type="button" onClick="{{ shuffle }}" style="height: 58px; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border: 0; border-radius: 16px; background: #FFC2D1; color: #0C4A35; font: 700 19px 'DM Sans', sans-serif; cursor: pointer">Mix again</button><a href="#cook" style="height: 58px; box-sizing: border-box; padding: 0 clamp(14px, 5vw, 30px); white-space: nowrap; border-radius: 16px; background: #fff; color: #0C4A35; font-weight: 700; font-size: 19px; display: grid; place-items: center; text-decoration: none">Cook this</a></div>
 </div></div>
 <section id="cook" style="max-width: 1160px; margin: 0 auto; padding: 64px 28px 72px; display: flex; flex-wrap: wrap; gap: 48px 64px">
 <div style="flex: 1 1 380px; min-width: 0">
@@ -99,7 +100,7 @@ input::placeholder{color:#55655D;opacity:1}
 <!--flora--><div style="background: #D7EBFA; border-top: 1px solid #B9D8EE"><div style="max-width: 1160px; margin: 0 auto; min-height: 52px; padding: 8px 28px; display: flex; align-items: center; font-weight: 700; font-size: 20px; line-height: 1.2">Got something that's not on the list?</div></div><div style="position: sticky; bottom: 0; height: 0; z-index: 30"><div style="position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none"><dc-import name="FloraBar" prompt="Got something that's not on the list?" hint-size="100%,70px"></dc-import></div></div><!--/flora--></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2410}}'>
-const PIC = {"chicken": "/_blob/10c28964eb070b49efdb019cd423eed6", "beef": "/_blob/f9f5416b058dfdc5ac83810b5f5a2509", "lamb": "/_blob/0e57512d628e70df54d3aa6ee86383d9", "fish": "/_blob/487a1652c58cbc2a1e1c3a909e59bf6e", "prawns": "/_blob/11e6782e985df0eedaa926380cb0ff34", "tofu": "/_blob/f2633d4dfa6955cc930d98c2e6d1b58f", "chickpeas": "/_blob/81d0aa65af7c9f344c454773365d6996", "lentils": "/_blob/013ad51186c7bb06d9b55f3f2286f71e", "rice": "/_blob/ca391592830fde9ccb4d516fc635c579", "noodles": "/_blob/658c0bfe7ecf8021d741cab1882bee2f", "quinoa": "/_blob/95c6fa5b662cbe4a74dd08f601dc1d76", "potatoes": "/_blob/af6e75b233e0fe2bebc7a4d561cdcdb1", "tortillas": "/_blob/b57a972b4a1fdf2e80cd3a4fd28833be", "carrots": "/_blob/f5a72cec99ef17e1e4b8929b3645d216", "spinach": "/_blob/8520b66da736d77103212e0f64c2ef74", "bokchoy": "/_blob/8520b66da736d77103212e0f64c2ef74", "cucumber": "/_blob/eca2e7898f0392329d2479a6fe2b1ac5", "broccoli": "/_blob/4de381394375ab9792587380f98fc1a9", "greenbeans": "/_blob/53d74a62aa04065ea0beb2b397e7e51f", "courgette": "/_blob/4a3a7c2b6b9159769da2a44bc3c2cf4e", "onion": "/_blob/f11828b0ac91a73d2502a2d245500646", "garlic": "/_blob/559b5f8a7f5a8ffc7ac04f7fc89531d5", "hing": "/_blob/ed8a5dc07c595421b8c31321bc03c677", "oil": "/_blob/0874bc1998255b4994058904b8a0bae8", "spring": "/_blob/63bf04b516d1f43a87d3cb4fa0674851", "milk": "/_blob/fc521f9c7f596964d44c17d8f2e565f2", "pork": "/_blob/44b0a7e226972b11039e3d0b9ad80af9", "turkey": "/_blob/31a3db17a55edc61839afbabaf927a9e", "duck": "/_blob/9e3064e3ed8d91d66842911b9323dbc0", "salmon": "/_blob/79948758950fc0895aaa095bc2b64740", "paneer": "/_blob/a671ee1117fac6b5d96810ae46566887", "edamame": "/_blob/34b46a1131c44ac7c446c1d6379740e3", "sweetpotato": "/_blob/26aff321a7276c10d92f7820d8b9a83f", "plantain": "/_blob/cb4d3198c7161ba80b822a47cb334a21", "polenta": "/_blob/87ce9d2aaf59d3f0a9e360307974ae74", "millet": "/_blob/1f61102e87d322235bd2f8bbde8c51e0", "yam": "/_blob/96c8caa1355f5a26caf750b5ace2ea89", "pasta": "/_blob/54d44f13d9de4527ca0e12d4c1518f7c", "aubergine": "/_blob/298d011360af3dfb2655bba9a7cdc915", "greenpepper": "/_blob/2af868aa514aaabe938254f45134f9ce", "okra": "/_blob/adf435eb8c251b2fe72bc3abd7a1a09b", "kale": "/_blob/cc3b410f5bcb76daea53df8d7b0da279", "cabbage": "/_blob/2750737748b0488eca1e1d9cefa7a285", "tomatoes": "/_blob/fda62540133108125636ae3dd5141e4e", "parsnips": "/_blob/af83fa64bec5f8a9f6f37ad4d1e2a0d4", "beansprouts": "/_blob/adce84b4889eeea27ec264dbffb6b300"};
+const PIC = {"stock": "/_blob/3d8dad2c3ba4572cd41eb2b665bf4b1a", "cornflour": "/_blob/c0f1c0f1c0f1c0f1c0f1c0f1c0f1c0f1", "chicken": "/_blob/10c28964eb070b49efdb019cd423eed6", "beef": "/_blob/f9f5416b058dfdc5ac83810b5f5a2509", "lamb": "/_blob/0e57512d628e70df54d3aa6ee86383d9", "fish": "/_blob/487a1652c58cbc2a1e1c3a909e59bf6e", "prawns": "/_blob/11e6782e985df0eedaa926380cb0ff34", "tofu": "/_blob/f2633d4dfa6955cc930d98c2e6d1b58f", "chickpeas": "/_blob/81d0aa65af7c9f344c454773365d6996", "lentils": "/_blob/013ad51186c7bb06d9b55f3f2286f71e", "rice": "/_blob/ca391592830fde9ccb4d516fc635c579", "noodles": "/_blob/658c0bfe7ecf8021d741cab1882bee2f", "quinoa": "/_blob/95c6fa5b662cbe4a74dd08f601dc1d76", "potatoes": "/_blob/af6e75b233e0fe2bebc7a4d561cdcdb1", "tortillas": "/_blob/b57a972b4a1fdf2e80cd3a4fd28833be", "carrots": "/_blob/f5a72cec99ef17e1e4b8929b3645d216", "spinach": "/_blob/8520b66da736d77103212e0f64c2ef74", "bokchoy": "/_blob/8520b66da736d77103212e0f64c2ef74", "cucumber": "/_blob/eca2e7898f0392329d2479a6fe2b1ac5", "broccoli": "/_blob/4de381394375ab9792587380f98fc1a9", "greenbeans": "/_blob/53d74a62aa04065ea0beb2b397e7e51f", "courgette": "/_blob/4a3a7c2b6b9159769da2a44bc3c2cf4e", "onion": "/_blob/f11828b0ac91a73d2502a2d245500646", "garlic": "/_blob/559b5f8a7f5a8ffc7ac04f7fc89531d5", "hing": "/_blob/ed8a5dc07c595421b8c31321bc03c677", "oil": "/_blob/0874bc1998255b4994058904b8a0bae8", "spring": "/_blob/63bf04b516d1f43a87d3cb4fa0674851", "milk": "/_blob/fc521f9c7f596964d44c17d8f2e565f2", "pork": "/_blob/44b0a7e226972b11039e3d0b9ad80af9", "turkey": "/_blob/31a3db17a55edc61839afbabaf927a9e", "duck": "/_blob/9e3064e3ed8d91d66842911b9323dbc0", "salmon": "/_blob/79948758950fc0895aaa095bc2b64740", "paneer": "/_blob/a671ee1117fac6b5d96810ae46566887", "edamame": "/_blob/34b46a1131c44ac7c446c1d6379740e3", "sweetpotato": "/_blob/26aff321a7276c10d92f7820d8b9a83f", "plantain": "/_blob/cb4d3198c7161ba80b822a47cb334a21", "polenta": "/_blob/87ce9d2aaf59d3f0a9e360307974ae74", "millet": "/_blob/1f61102e87d322235bd2f8bbde8c51e0", "yam": "/_blob/96c8caa1355f5a26caf750b5ace2ea89", "pasta": "/_blob/54d44f13d9de4527ca0e12d4c1518f7c", "aubergine": "/_blob/298d011360af3dfb2655bba9a7cdc915", "greenpepper": "/_blob/2af868aa514aaabe938254f45134f9ce", "okra": "/_blob/adf435eb8c251b2fe72bc3abd7a1a09b", "kale": "/_blob/cc3b410f5bcb76daea53df8d7b0da279", "cabbage": "/_blob/2750737748b0488eca1e1d9cefa7a285", "tomatoes": "/_blob/fda62540133108125636ae3dd5141e4e", "parsnips": "/_blob/af83fa64bec5f8a9f6f37ad4d1e2a0d4", "beansprouts": "/_blob/adce84b4889eeea27ec264dbffb6b300"};
 const DATA = {
 spice: [
  { id:'tandoori', w:'Tandoori', pre:'Tandoori', p:'2 tsp paprika, 1 tsp cumin, 1 tsp ground coriander, ½ tsp turmeric, ½ tsp ground ginger, ¼ tsp chilli powder', f:'a squeeze of lemon', go:{ protein:['paneer','salmon','chicken','prawns','tofu','chickpeas'], grain:['rice','potatoes'], side:['okra','cucumber','spinach','greenbeans'] } },
@@ -165,8 +166,63 @@ side: [
 const KEYS = ['spice','protein','grain','side'];
 const NAME = { spice:'Seasoning', protein:'Protein', grain:'Carb', side:'Side' };
 const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+/* One-pot versions. n: name in the pot. brown: brown it first, then lift it out. cut: how to cut it.
+   early: goes in with the stock, minutes. late: goes in near the end, minutes. top: goes on at the table. No entry: cooked on its own. */
+const POT = {
+ chicken:{ n:'chicken', meat:1, brown:'Cut it into bite-size pieces first.', late:10, ok:'The chicken is ready when there’s no pink left.' },
+ beef:{ n:'beef', meat:1, brown:'One layer, and leave it to brown before you turn it.', late:2, ok:'' },
+ lamb:{ n:'lamb', meat:1, brown:'Cut it into bite-size pieces first.', late:6, ok:'' },
+ pork:{ n:'pork', meat:1, brown:'Cut it into bite-size pieces first.', late:8, ok:'The pork is ready when there’s no pink left.' },
+ turkey:{ n:'turkey', meat:1, brown:'Cut it into bite-size pieces first.', late:8, ok:'The turkey is ready when there’s no pink left.' },
+ duck:{ n:'duck', meat:1, brown:'Take the skin off and slice it thinly first.', late:6, ok:'The duck is ready when there’s no pink left.' },
+ fish:{ n:'fish', late:5, ok:'Leave the fish in big chunks. It’s ready when it flakes easily.' },
+ salmon:{ n:'salmon', late:5, ok:'Take the skin off the salmon and leave it in big chunks. It’s ready when it flakes easily.' },
+ prawns:{ n:'prawn', in:'prawns', late:3, ok:'The prawns are ready when pink all the way through.' },
+ tofu:{ n:'tofu', brown:'Pat it dry first.', late:3, ok:'' },
+ tempeh:{ n:'tempeh', brown:'Turn it until deep golden.', late:8, ok:'' },
+ paneer:{ n:'paneer', brown:'Turn it until every side is golden.', late:3, ok:'' },
+ edamame:{ n:'edamame', late:4, ok:'' },
+ chickpeas:{ n:'chickpea', in:'chickpeas', early:10 }, lentils:{ n:'lentil', in:'lentils', early:10 },
+ potatoes:{ in:'potatoes', early:15, soft:'a knife slides into the potatoes' }, sweetpotato:{ in:'sweet potato', early:12, soft:'a knife slides into the sweet potato' },
+ plantain:{ in:'plantain', early:15, soft:'the plantain is soft' }, yam:{ in:'yam', early:20, soft:'the yam is completely soft. Never eat it raw' }, tortillas:{ top:1 },
+ carrots:{ in:'carrots', early:12, soft:'the carrots are tender' }, parsnips:{ in:'parsnips', early:12, soft:'the parsnips are tender' }, cabbage:{ in:'red cabbage', early:10, soft:'the cabbage is tender' },
+ aubergine:{ in:'aubergine', early:15, soft:'the aubergine is completely soft' }, tomatoes:{ in:'tomatoes', early:8, soft:'the tomatoes break down' }, greenpepper:{ in:'green pepper', early:8, soft:'the pepper is soft' },
+ greenbeans:{ in:'green beans', late:6 }, okra:{ in:'okra', late:8 }, broccoli:{ in:'broccoli', late:4 }, kale:{ in:'kale', late:4 }, courgette:{ in:'courgette', late:4 },
+ bokchoy:{ in:'bok choy', late:3 }, spinach:{ in:'spinach', late:1 }, beansprouts:{ in:'beansprouts', late:3, ok:'Beansprouts need to be steaming hot all the way through.' }, cucumber:{ top:1 } };
+const blend = (S) => S.w.replace(/ spice$/, '') + ' spices';
+const mins = (n) => n + (n === 1 ? ' minute' : ' minutes');
+/* the steps for a soup or a stew: same food, same amounts, one pot */
+function potSteps(form, S, P, G, D, split) {
+  const soup = form === 'soup', p = POT[P.id], g = POT[G.id], d = POT[D.id], out = [], pn = p.in || p.n;
+  const quick = ['noodles', 'pasta', 'polenta'].includes(G.id);
+  if (!g && !quick) out.push({ ...split(G.s), u: [G] });
+  if (p.brown) out.push({ t: 'Brown the ' + pn, s: p.brown + ' Big pot, medium-high heat, 1 tbsp of the garlic oil. Get some colour on it, then lift it onto a clean plate.', u: [P, 'oil'] });
+  out.push({ t: 'Wake up the spices', s: (p.brown ? 'Same pot' : 'Big pot') + ', low heat, ' + (p.brown ? 'the rest of the garlic oil' : 'all the garlic oil') + ' and the ' + blend(S) + '. Stir for 30 seconds, until it smells good.', u: ['oil'], spice: 1 });
+  const early = [[P, p], [G, g], [D, d]].filter((x) => x[1] && x[1].early).sort((a, b) => b[1].early - a[1].early);
+  const names = (l) => l.map((x) => x[1].in || x[1].n).reduce((a, b, i, arr) => a + (i === 0 ? '' : i === arr.length - 1 ? ' and ' : ', ') + b, '');
+  const lead = early.find((x) => x[1].soft);
+  out.push({ t: 'Simmer it', s: 'Pour in the stock' + (early.length ? ' and add the ' + names(early) : '') + '. Bring it to a boil, lid on, then simmer for ' + (early.length ? 'about ' + mins(early[0][1].early) + (lead ? ', until ' + lead[1].soft : '') : '5 minutes, so the spices get to know each other') + '.', u: early.map((x) => x[0]), stock: 1 });
+  if (quick) out.push({ ...split(G.s), s: 'Do this while the pot simmers. ' + split(G.s).s.replace('Keep a splash of the water, then drain.', 'Drain.'), u: [G] });
+  if (!soup) out.push({ t: 'Thicken it', s: 'Stir the cornflour into 2 tbsp of cold water until smooth, then stir that into the pot. Let it bubble for 2 minutes, until glossy.', u: [], corn: 1 });
+  const late = [[P, p], [D, d]].filter((x) => x[1] && x[1].late).sort((a, b) => b[1].late - a[1].late);
+  if (late.length) {
+    const say = (x) => (x[1].in || x[1].n) + (x[1].meat ? ', with its juices,' : '');
+    const a = late[0], b = late[1];
+    let t = !b ? 'Add the ' + say(a) + ' and simmer for ' + mins(a[1].late) + '.'
+      : a[1].late === b[1].late ? 'Add the ' + names(late) + (p.meat ? ', and any juices,' : '') + ' and simmer for ' + mins(a[1].late) + '.'
+      : 'Add the ' + say(a) + ' and simmer for ' + mins(a[1].late - b[1].late) + '. Then add the ' + say(b) + ' for the last ' + (b[1].late === 1 ? 'minute' : mins(b[1].late)) + '.';
+    t = t.replace(/,, /g, ', ');
+    out.push({ t: 'Add the rest', s: [t, p.late ? p.ok : '', d.ok || ''].filter(Boolean).join(' '), u: late.map((x) => x[0]) });
+  }
+  if (G.id === 'tortillas') out.push(soup ? { t: 'Crisp the tortillas', s: 'Cut them into strips. Dry pan, medium heat, until crisp.', u: [G] } : { ...split(G.s), u: [G] });
+  const bowl = !g ? 'Put the ' + (G.n || G.w.toLowerCase()) + ' in two bowls and ladle the ' + form + ' over. ' : 'Ladle it into two bowls. ';
+  const top = [G.id === 'tortillas' && soup ? 'the crisp tortillas' : '', D.id === 'cucumber' ? 'the cucumber' : ''].filter(Boolean).join(' and ');
+  out.push({ t: 'Serve', s: 'Taste it, and add salt if it needs it. ' + bowl + (top ? 'Top with ' + top + '. ' : '') + (G.id === 'tortillas' && !soup ? 'Tortillas on the side. ' : '') + 'Finish with ' + S.f + '.', u: D.id === 'cucumber' ? [D] : [] });
+  return out;
+}
+
 class Component extends DCLogic {
-  state = { at: { spice:'tandoori', protein:'prawns', grain:'potatoes', side:'greenbeans' }, have: {}, vegan: false, tip: '', cooking: false, step: 0 };
+  state = { at: { spice:'tandoori', protein:'prawns', grain:'potatoes', side:'greenbeans' }, have: {}, form: 'plate', vegan: false, tip: '', cooking: false, step: 0 };
   goCook(on) { clearInterval(this.timer); this.setState({ cooking: on, step: 0 }); try { window.scrollTo(0, 0); } catch (e) {} }
   componentWillUnmount() { clearInterval(this.timer); }
   list(k) { return k === 'protein' && this.state.vegan ? DATA[k].filter((x) => x.v) : DATA[k]; }
@@ -220,15 +276,24 @@ class Component extends DCLogic {
     const nm = (x) => x.n || x.w.toLowerCase();
     const st = (t) => { const i = t.indexOf('. '); return { t: t.slice(0, i), s: t.slice(i + 2) }; };
     const grainLast = G.id === 'tortillas';
-    const steps = [...(grainLast ? [] : [st(G.s)]), { t: 'Mix the spice', s: S.w + ' spices, ½ tsp salt and 1 tbsp of the garlic oil. Coat the ' + nm(P) + ' in it.' }, st(P.s), st(D.s), ...(grainLast ? [st(G.s)] : []), { t: 'Serve', s: 'Pile it all up. Finish with ' + S.f + '.' }].map((x, i) => ({ ...x, n: i + 1 }));
+    const form = this.state.form, pot = form !== 'plate';
+    const steps = (pot ? potSteps(form, S, P, G, D, st) : [...(grainLast ? [] : [st(G.s)]), { t: 'Mix the spice', s: blend(S) + ', ½ tsp salt and 1 tbsp of the garlic oil. Coat the ' + nm(P) + ' in it.' }, st(P.s), st(D.s), ...(grainLast ? [st(G.s)] : []), { t: 'Serve', s: 'Pile it all up. Finish with ' + S.f + '.' }]).map((x, i) => ({ ...x, n: i + 1 }));
     const buy = [P, G, D].map((x) => ({ name: x.b[0], amount: x.b[1], src: PIC[x.id] || PIC.tofu, weigh: x.max ? 'Keep it to ' + x.max + ' each' + (['noodles','quinoa','millet'].includes(x.id) ? ', cooked' : '') : '', hasWeigh: !!x.max }));
     buy.push({ name: 'Garlic oil', amount: '2 tbsp', src: PIC.oil, weigh: 'Instead of garlic', hasWeigh: true });
+    const STOCK = form === 'soup' ? '800ml' : '500ml';
+    if (pot) buy.push({ name: 'Low-FODMAP stock', amount: STOCK, src: PIC.stock, weigh: (this.state.vegan ? 'Vegetable. ' : '') + 'No onion or garlic. Check the label', hasWeigh: true });
+    if (form === 'stew') buy.push({ name: 'Cornflour', amount: '1 tbsp', src: PIC.cornflour, weigh: 'To thicken it', hasWeigh: true });
     const n = this.state.step, cur = steps[n] || steps[0], nxt = steps[n + 1];
-    const used = [P, G, D].filter((x) => cur.s && x.s.startsWith(cur.t)).map((x) => ({ a: x.b[1], n: x.b[0].toLowerCase(), src: PIC[x.id] || PIC.tofu }));
+    const food = (x) => ({ a: x.b[1], n: x.b[0].toLowerCase(), src: PIC[x.id] || PIC.tofu });
+    const spiceStep = cur.t === 'Mix the spice' || !!cur.spice;
+    const used = pot ? cur.u.map((x) => (x === 'oil' ? { a: POT[P.id].brown ? '1 tbsp' : '2 tbsp', n: 'garlic oil', src: PIC.oil } : food(x))) : [P, G, D].filter((x) => cur.s && x.s.startsWith(cur.t)).map(food);
+    if (cur.stock) used.push({ a: STOCK, n: 'low-FODMAP stock', src: PIC.stock });
+    if (cur.corn) used.push({ a: '1 tbsp', n: 'cornflour', src: PIC.cornflour });
     if (cur.t === 'Mix the spice') used.push({ a: '1 tbsp', n: 'garlic oil', src: PIC.oil });
-    const kit = { cooking: this.state.cooking, notCooking: !this.state.cooking, startCook: () => this.goCook(true), full: () => this.goCook(false), pct: Math.round(((n + 1) / steps.length) * 100) + '%', stepN: 'Step ' + (n + 1) + ' of ' + steps.length, sT: cur.t, sX: cur.s + (cur.t === 'Mix the spice' ? ' That’s ' + S.p + '.' : ''), hasSNote: false, sNote: '', sNoteT: '', uses: used, hasTimer: false, timer: () => {}, timerL: '', timerBg: '#F1F4F2', hasPrev: n > 0, prev: () => this.setState({ step: n - 1 }), next: () => (nxt ? this.setState({ step: n + 1 }) : this.goCook(false)), nextL: nxt ? 'Next: ' + nxt.t.toLowerCase() : 'Dinner’s ready' };
+    const kit = { cooking: this.state.cooking, notCooking: !this.state.cooking, startCook: () => this.goCook(true), full: () => this.goCook(false), pct: Math.round(((n + 1) / steps.length) * 100) + '%', stepN: 'Step ' + (n + 1) + ' of ' + steps.length, sT: cur.t, sX: cur.s + (spiceStep ? ' That’s ' + S.p + '.' : ''), hasSNote: false, sNote: '', sNoteT: '', uses: used, hasTimer: false, timer: () => {}, timerL: '', timerBg: '#F1F4F2', hasPrev: n > 0, prev: () => this.setState({ step: n - 1 }), next: () => (nxt ? this.setState({ step: n + 1 }) : this.goCook(false)), nextL: nxt ? 'Next: ' + nxt.t.toLowerCase() : 'Dinner’s ready' };
     const got = Object.values(this.state.have).filter(Boolean).length;
-    return { ...kit, mixL: got ? 'Mix my dinner' : 'Surprise me', gotL: got ? got + ' picked' : 'Nothing picked yet', bands, shelf, steps, buy, spices: S.p, title: S.pre + ' ' + nm(P) + ' with ' + nm(G) + ' and ' + nm(D), shuffle: () => this.shuffle(), vegan: this.state.vegan, veganTap: () => this.setVegan(), vBg: this.state.vegan ? '#0C4A35' : 'transparent', vInk: this.state.vegan ? '#ffffff' : '#14231C' };
+    return { ...kit, mixL: got ? 'Mix my dinner' : 'Surprise me', gotL: got ? got + ' picked' : 'Nothing picked yet', bands, shelf, steps, buy, spices: S.p, title: pot ? S.pre + ' ' + POT[P.id].n + ' ' + form + ' with ' + nm(G) + ' and ' + D.w.toLowerCase() : S.pre + ' ' + nm(P) + ' with ' + nm(G) + ' and ' + nm(D),
+      forms: ['plate','soup','stew'].map((f) => { const on = f === form; return { w: f[0].toUpperCase() + f.slice(1), on, bg: on ? '#FFD84D' : 'transparent', ink: on ? '#0C4A35' : '#ffffff', line: on ? '#FFD84D' : '#ffffff', tap: () => { this.setState({ form: f }); if (window.track) window.track('make_it', { style: f }); } }; }), shuffle: () => this.shuffle(), vegan: this.state.vegan, veganTap: () => this.setVegan(), vBg: this.state.vegan ? '#0C4A35' : 'transparent', vInk: this.state.vegan ? '#ffffff' : '#14231C' };
   }
 }
 </script>
