@@ -169,6 +169,12 @@ def cookbar(t):
     return t.replace('style="flex: 1; height: 76px; ','class="nextstep" style="flex: 1; min-width: 0; min-height: 76px; ').replace('clamp(76px, 12vw, 160px)','clamp(62px, 12vw, 160px)')
 # ---- Fridge
 t,j=split('Mix'); t=cookbar(t)
+# phones: each food group is two short rows you slide sideways, instead of one very long list
+a=t.index('<sc-for list="{{ g.items }}"'); z=t.index('</sc-for>',a)+9; t=t[:a]+'<div class="chips">'+t[a:z]+'</div>'+t[z:]
+_o='<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">\n<span style="width: 66px; font-weight: 700">{{ g.label }}</span>'
+t=one(t,_o,_o.replace('<div style','<div class="shelf" role="group" aria-label="{{ g.label }}" style'))
+t=one(t,'<button type="button" aria-pressed="{{ vegan }}"','<button class="vegan" type="button" aria-pressed="{{ vegan }}"')
+t=one(t,'<section aria-label="Your fridge"','<section class="fridge" aria-label="Your fridge"')
 t=callout(t,f"{COUNT['spice']} seasonings, {COUNT['protein']} proteins, {COUNT['grain']} carbs, {COUNT['side']} sides. Tap everything you've got and I'll make a dinner from it.",'clamp(27px, 4vw, 48px)')
 j+='''
 class Page extends Component {

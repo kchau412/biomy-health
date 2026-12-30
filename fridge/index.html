@@ -21,17 +21,17 @@
 <nav id="nav" aria-label="Main"><a href="../fodmap/">What can I eat?</a><a href="../fridge/" aria-current="page">What's in my fridge?</a><a href="../recipes/">Recipes</a><a href="../flora/">Ask Flora</a><a href="../#about">About</a><a class="cta" href="../#waitlist">Join the waitlist</a></nav></div></header>
 <div id="page">
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">What's in my fridge?</h1>
-<section aria-label="Your fridge" style="background: #D7EBFA">
+<section class="fridge" aria-label="Your fridge" style="background: #D7EBFA">
 <div style="max-width: 1160px; margin: 0 auto; padding: 34px 28px 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px">
 <div style="display: flex; align-items: center; gap: 18px; flex: 1 1 480px; min-width: 0"><svg aria-hidden="true" viewBox="-48 -48 96 96" style="width: 76px; height: 76px; flex: none; display: block"><g stroke="#1A1512" stroke-width="6" stroke-linejoin="round"><path fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(60)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(120)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(180)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(240)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(300)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><circle r="9" fill="#fff"></circle></g></svg><div><h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -0.02em">What's in your fridge?</h2><p style="margin: 8px 0 0; font-family: Anybody, sans-serif; font-weight: 800; font-stretch: 84%; text-transform: uppercase; font-size: clamp(27px, 4vw, 48px); line-height: .98; color: #C9341C">More than 37,000 meal ideas</p><p style="margin: 4px 0 0">15 seasonings, 15 proteins, 11 carbs, 15 sides. Tap everything you've got and I'll make a dinner from it.</p></div></div>
-<button type="button" aria-pressed="false" style="border: 1.5px solid #0C4A35; border-radius: 99px; height: 48px; padding: 0 22px; background: transparent; color: #14231C; font: 700 17px 'DM Sans', sans-serif; cursor: pointer">Vegan</button>
+<button class="vegan" type="button" aria-pressed="false" style="border: 1.5px solid #0C4A35; border-radius: 99px; height: 48px; padding: 0 22px; background: transparent; color: #14231C; font: 700 17px 'DM Sans', sans-serif; cursor: pointer">Vegan</button>
 </div>
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px">
 
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div class="shelf" role="group" aria-label="Protein" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="width: 66px; font-weight: 700">Protein</span>
-
+<div class="chips">
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/chicken.svg" alt="" style="width: 28px; height: 28px">Chicken</button>
 
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/beef.svg" alt="" style="width: 28px; height: 28px">Beef</button>
@@ -61,12 +61,12 @@
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/paneer.svg" alt="" style="width: 28px; height: 28px">Paneer</button>
 
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/edamame.svg" alt="" style="width: 28px; height: 28px">Edamame</button>
-
+</div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div class="shelf" role="group" aria-label="Carb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="width: 66px; font-weight: 700">Carb</span>
-
+<div class="chips">
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/rice.svg" alt="" style="width: 28px; height: 28px">Rice</button>
 
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/noodles.svg" alt="" style="width: 28px; height: 28px">Noodles</button>
@@ -88,12 +88,12 @@
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/yam.svg" alt="" style="width: 28px; height: 28px">Yam</button>
 
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/pasta.svg" alt="" style="width: 28px; height: 28px">Pasta</button>
-
+</div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div class="shelf" role="group" aria-label="Side" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="width: 66px; font-weight: 700">Side</span>
-
+<div class="chips">
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/carrot.svg" alt="" style="width: 28px; height: 28px">Carrots</button>
 
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/greens.svg" alt="" style="width: 28px; height: 28px">Spinach</button>
@@ -123,7 +123,7 @@
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/parsnip.svg" alt="" style="width: 28px; height: 28px">Parsnips</button>
 
 <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: #ffffff; color: #14231C; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="../assets/art/beansprouts.svg" alt="" style="width: 28px; height: 28px">Beansprouts</button>
-
+</div>
 </div>
 
 </div>
@@ -211,19 +211,19 @@
 <sc-if value="{{ hasTimer }}"><button type="button" onClick="{{ timer }}" style="border: 0; border-radius: 20px; min-height: 102px; padding: 0 32px; background: {{ timerBg }}; color: #14231C; font: 800 27px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer">{{ timerL }}</button></sc-if></div></div>
 <div style="max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 28px 34px; display: flex; gap: 12px"><sc-if value="{{ hasPrev }}"><button type="button" aria-label="Previous step" onClick="{{ prev }}" style="width: 76px; height: 76px; border: 0; border-radius: 20px; background: #F1F4F2; color: #14231C; display: grid; place-items: center; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 5l-7 7 7 7"></path></svg></button></sc-if><button type="button" onClick="{{ next }}" class="nextstep" style="flex: 1; min-width: 0; min-height: 76px; border: 0; border-radius: 20px; background: #0C4A35; color: #fff; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; font: 700 22px 'DM Sans', sans-serif; cursor: pointer"><span>{{ nextL }}</span><svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 5l7 7-7 7"></path></svg></button></div></main></sc-if><sc-if value="{{ notCooking }}">
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">What's in my fridge?</h1>
-<section aria-label="Your fridge" style="background: #D7EBFA">
+<section class="fridge" aria-label="Your fridge" style="background: #D7EBFA">
 <div style="max-width: 1160px; margin: 0 auto; padding: 34px 28px 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px">
 <div style="display: flex; align-items: center; gap: 18px; flex: 1 1 480px; min-width: 0"><svg aria-hidden="true" viewBox="-48 -48 96 96" style="width: 76px; height: 76px; flex: none; display: block"><g stroke="#1A1512" stroke-width="6" stroke-linejoin="round"><path fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(60)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(120)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(180)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(240)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><path transform="rotate(300)" fill="#9AC9F3" d="M0-7C15-13 17-31 0-43C-17-31-15-13 0-7z"></path><circle r="9" fill="#fff"></circle></g></svg><div><h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -0.02em">What's in your fridge?</h2><p style="margin: 8px 0 0; font-family: Anybody, sans-serif; font-weight: 800; font-stretch: 84%; text-transform: uppercase; font-size: clamp(27px, 4vw, 48px); line-height: .98; color: #C9341C">More than 37,000 meal ideas</p><p style="margin: 4px 0 0">15 seasonings, 15 proteins, 11 carbs, 15 sides. Tap everything you've got and I'll make a dinner from it.</p></div></div>
-<button type="button" aria-pressed="{{ vegan }}" onClick="{{ veganTap }}" style="border: 1.5px solid #0C4A35; border-radius: 99px; height: 48px; padding: 0 22px; background: {{ vBg }}; color: {{ vInk }}; font: 700 17px 'DM Sans', sans-serif; cursor: pointer">Vegan</button>
+<button class="vegan" type="button" aria-pressed="{{ vegan }}" onClick="{{ veganTap }}" style="border: 1.5px solid #0C4A35; border-radius: 99px; height: 48px; padding: 0 22px; background: {{ vBg }}; color: {{ vInk }}; font: 700 17px 'DM Sans', sans-serif; cursor: pointer">Vegan</button>
 </div>
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{ shelf }}" as="g">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div class="shelf" role="group" aria-label="{{ g.label }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="width: 66px; font-weight: 700">{{ g.label }}</span>
-<sc-for list="{{ g.items }}" as="x">
+<div class="chips"><sc-for list="{{ g.items }}" as="x">
 <button type="button" aria-pressed="{{ x.on }}" onClick="{{ x.tap }}" style="display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; height: 46px; padding: 0 12px 0 7px; background: {{ x.bg }}; color: {{ x.ink }}; font: 700 16px 'DM Sans', sans-serif; cursor: pointer"><img src="{{ x.src }}" alt="" style="width: 28px; height: 28px">{{ x.w }}</button>
-</sc-for>
+</sc-for></div>
 </div>
 </sc-for>
 </div>
